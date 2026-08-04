@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="appRoot" styleClass="app-root" stylesheets="@elibrary.css"
+           xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="qlchs.controller.ELibraryController">
+
+    <HBox>
+        <VBox fx:id="sidebar" alignment="TOP_CENTER" minWidth="142.0"
+              prefWidth="142.0" maxWidth="142.0" spacing="16.0"
+              styleClass="sidebar">
+            <StackPane minHeight="58.0" minWidth="58.0" prefHeight="58.0"
+                       prefWidth="58.0" styleClass="side-brand">
+                <Label styleClass="side-brand-text" text="CB" />
+            </StackPane>
+
+            <VBox alignment="CENTER" minWidth="122.0" prefWidth="122.0"
+                  maxWidth="122.0" spacing="7.0"
+                  styleClass="member-rank-card">
+                <StackPane fx:id="avatarContainer" minHeight="96.0" minWidth="96.0"
+                           prefHeight="96.0" prefWidth="96.0" />
+                <Label fx:id="lblSidebarName" alignment="CENTER"
+                       minWidth="108.0" prefWidth="108.0" maxWidth="108.0"
+                       styleClass="sidebar-name" textAlignment="CENTER" wrapText="true" />
+                <Label fx:id="lblSidebarRankProgress" alignment="CENTER"
+                       minWidth="108.0" prefWidth="108.0" maxWidth="108.0"
+                       styleClass="sidebar-rank-progress"
+                       textAlignment="CENTER" wrapText="true" />
+            </VBox>
+
+            <VBox alignment="TOP_CENTER" maxWidth="118.0" spacing="9.0"
+                  styleClass="side-nav-group" VBox.vgrow="ALWAYS">
+                <Button fx:id="btnMenuStore" mnemonicParsing="false"
+                        onAction="#showStoreView" text="Trang chủ"
+                        alignment="CENTER_LEFT"
+                        styleClass="side-nav-button, active">
+                    <graphic><Label styleClass="side-nav-icon" text="⌂" /></graphic>
+                    <tooltip><Tooltip text="Trang chủ và khám phá sách" /></tooltip>
+                </Button>
+                <Button fx:id="btnMenuLibrary" mnemonicParsing="false"
+                        onAction="#showLibraryView" text="Thư viện"
+                        alignment="CENTER_LEFT" styleClass="side-nav-button">
+                    <graphic><Label styleClass="side-nav-icon" text="▣" /></graphic>
+                    <tooltip><Tooltip text="Thư viện của tôi" /></tooltip>
+                </Button>
+                <Button fx:id="btnMenuHistory" mnemonicParsing="false"
+                        onAction="#showHistoryView" text="Lịch sử"
+                        alignment="CENTER_LEFT" styleClass="side-nav-button">
+                    <graphic><Label styleClass="side-nav-icon" text="◷" /></graphic>
+                    <tooltip><Tooltip text="Lịch sử giao dịch" /></tooltip>
+                </Button>
+                <Button fx:id="btnMenuRewards" mnemonicParsing="false"
+                        onAction="#showRewardsView" text="Phúc lợi"
+                        alignment="CENTER_LEFT" styleClass="side-nav-button">
+                    <graphic><Label styleClass="side-nav-icon" text="✦" /></graphic>
+                    <tooltip><Tooltip text="Điểm danh, nhiệm vụ và hạng thành viên" /></tooltip>
+                </Button>
+            </VBox>
+
+            <Button fx:id="btnSidebarExit" mnemonicParsing="false"
+                    onAction="#handleLogout" styleClass="logout-button" text="Đăng xuất" />
+        </VBox>
+
+        <VBox spacing="0.0" HBox.hgrow="ALWAYS" styleClass="main-shell">
+            <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="topbar">
+                <Button mnemonicParsing="false" onAction="#toggleSidebar"
+                        styleClass="round-menu-button" text="☰" />
+
+                <HBox alignment="CENTER_LEFT" maxWidth="650.0" prefWidth="570.0"
+                      spacing="10.0" styleClass="search-shell">
+                    <Label styleClass="search-icon" text="⌕" />
+                    <TextField fx:id="txtSearchBook" onAction="#handleSearchBook"
+                               promptText="Tìm sách, tác giả hoặc thể loại..."
+                               styleClass="search-input" HBox.hgrow="ALWAYS" />
+                    <Button mnemonicParsing="false" onAction="#handleSearchBook"
+                            styleClass="search-button" text="Tìm kiếm" />
+                </HBox>
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <Button fx:id="btnThemeToggle" mnemonicParsing="false"
+                        onAction="#toggleTheme"
+                        styleClass="theme-toggle-button" text="☀  Sáng">
+                    <tooltip>
+                        <Tooltip text="Chuyển chế độ Sáng / Tối" />
+                    </tooltip>
+                </Button>
+
+                <Label fx:id="lblWallet"
+                       onMouseClicked="#showCustomerProfile"
+                       styleClass="wallet-pill" text="0 Xu">
+                    <tooltip>
+                        <Tooltip text="Mở hồ sơ thành viên và ví Xu" />
+                    </tooltip>
+                </Label>
+            </HBox>
+
+            <StackPane fx:id="mainViewStack" VBox.vgrow="ALWAYS">
+                <VBox fx:id="storeView" visible="true">
+                    <ScrollPane fx:id="scrollStore" fitToWidth="true"
+                                hbarPolicy="NEVER" pannable="false"
+                                styleClass="page-scroll" vbarPolicy="AS_NEEDED"
+                                VBox.vgrow="ALWAYS">
+                        <VBox spacing="28.0" styleClass="store-content">
+                            <HBox fx:id="guestBanner" alignment="CENTER_LEFT"
+                                  managed="false" spacing="14.0"
+                                  styleClass="guest-banner" visible="false">
+                                <Label styleClass="guest-icon" text="✦" />
+                                <VBox spacing="3.0">
+                                    <Label styleClass="guest-title"
+                                           text="Bạn đang khám phá với tư cách khách" />
+                                    <Label styleClass="guest-copy"
+                                           text="Xem kho sách tự do. Đăng nhập khi muốn thuê, mua hoặc lưu vào thư viện." />
+                                </VBox>
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Button mnemonicParsing="false" onAction="#handleGuestLogin"
+                                        styleClass="ghost-action" text="Đăng nhập" />
+                                <Button mnemonicParsing="false" onAction="#handleGuestRegister"
+                                        styleClass="primary-action" text="Tạo tài khoản" />
+                            </HBox>
+
+                            <StackPane fx:id="heroCarouselContainer"
+                                       minHeight="410.0" prefHeight="410.0"
+                                       styleClass="hero-host" />
+
+                            <HBox fx:id="bestSellerContainer" alignment="CENTER"
+                                  minHeight="500.0" spacing="16.0" />
+
+                            <VBox spacing="16.0">
+                                <HBox alignment="CENTER_LEFT">
+                                    <VBox spacing="5.0">
+                                        <Label styleClass="section-kicker" text="BỘ SƯU TẬP" />
+                                        <Label styleClass="section-title" text="Khám phá theo thể loại" />
+                                    </VBox>
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label styleClass="section-note"
+                                           text="Chọn một chủ đề phù hợp với bạn" />
+                                </HBox>
+                                <HBox fx:id="categoryContainer" alignment="CENTER_LEFT"
+                                      spacing="10.0" />
+                            </VBox>
+
+                            <VBox spacing="18.0">
+                                <HBox alignment="CENTER_LEFT">
+                                    <VBox spacing="5.0">
+                                        <Label styleClass="section-kicker" text="E-LIBRARY" />
+                                        <Button mnemonicParsing="false"
+                                                onAction="#showAllBooks"
+                                                styleClass="section-title-button"
+                                                text="Tất cả sách" />
+                                    </VBox>
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <VBox alignment="CENTER_RIGHT" spacing="7.0">
+                                        <Label fx:id="lblBookResultCount"
+                                               styleClass="book-result-count"
+                                               text="Đang hiển thị 0 cuốn sách" />
+                                        <Button fx:id="btnShowAllBooks"
+                                                mnemonicParsing="false"
+                                                onAction="#showAllBooks"
+                                                styleClass="view-all-button"
+                                                text="Xem tất cả  →" />
+                                    </VBox>
+                                </HBox>
+                                <FlowPane fx:id="bookContainer" hgap="30.0"
+                                          prefWrapLength="1200.0" vgap="30.0" />
+                            </VBox>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+
+                <VBox fx:id="libraryView" spacing="20.0"
+                      styleClass="private-page" visible="false">
+                    <VBox spacing="5.0">
+                        <Label styleClass="section-kicker" text="KHÔNG GIAN CỦA BẠN" />
+                        <Label styleClass="page-title" text="Thư viện của tôi" />
+                        <Label styleClass="page-subtitle"
+                               text="Những cuốn sách bạn đã mua hoặc đang thuê." />
+                    </VBox>
+                    <ScrollPane fx:id="scrollLibrary" fitToWidth="true"
+                                hbarPolicy="NEVER" styleClass="page-scroll"
+                                vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                        <FlowPane fx:id="libraryContainer" hgap="30.0"
+                                  prefWrapLength="1180.0" vgap="30.0" />
+                    </ScrollPane>
+                </VBox>
+
+                <VBox fx:id="historyView" spacing="20.0"
+                      styleClass="private-page" visible="false">
+                    <VBox spacing="5.0">
+                        <Label styleClass="section-kicker" text="HOẠT ĐỘNG TÀI KHOẢN" />
+                        <Label styleClass="page-title" text="Lịch sử giao dịch" />
+                        <Label styleClass="page-subtitle"
+                               text="Theo dõi nạp Xu, thuê sách, mua sách và điểm danh." />
+                    </VBox>
+                    <ScrollPane fx:id="scrollHistory" fitToWidth="true"
+                                hbarPolicy="NEVER" styleClass="page-scroll"
+                                vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                        <VBox fx:id="historyContainer" spacing="14.0" />
+                    </ScrollPane>
+                </VBox>
+
+                <VBox fx:id="rewardsView" spacing="20.0"
+                      styleClass="private-page, rewards-page" visible="false">
+                    <HBox alignment="CENTER_LEFT">
+                        <VBox spacing="5.0">
+                            <Label styleClass="section-kicker"
+                                   text="TRUNG TÂM PHÚC LỢI" />
+                            <Label styleClass="page-title"
+                                   text="Hành trình thành viên" />
+                            <Label styleClass="page-subtitle"
+                                   text="Điểm danh đúng ngày, hoàn thành nhiệm vụ và nâng cấp thần thú của bạn." />
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblRewardsClock"
+                               styleClass="rewards-clock"
+                               text="GIỜ VIỆT NAM" />
+                    </HBox>
+
+                    <ScrollPane fx:id="scrollRewards" fitToWidth="true"
+                                hbarPolicy="NEVER" styleClass="page-scroll"
+                                vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                        <VBox spacing="22.0" styleClass="rewards-content">
+                            <StackPane fx:id="rankOverviewContainer"
+                                       minHeight="270.0"
+                                       styleClass="rank-overview-card" />
+
+                            <VBox spacing="14.0" styleClass="reward-section-card">
+                                <HBox alignment="CENTER_LEFT">
+                                    <VBox spacing="4.0">
+                                        <Label styleClass="reward-section-kicker"
+                                               text="ĐIỂM DANH TUẦN NÀY" />
+                                        <Label styleClass="reward-section-title"
+                                               text="Thứ 2 đến Chủ nhật" />
+                                    </VBox>
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="lblCheckInWeekStatus"
+                                           styleClass="reward-section-note"
+                                           text="Đang tải lịch riêng của tài khoản..." />
+                                </HBox>
+                                <HBox fx:id="checkInWeekContainer"
+                                      alignment="CENTER" minHeight="188.0"
+                                      spacing="9.0" />
+                            </VBox>
+
+                            <HBox alignment="TOP_CENTER" spacing="18.0"
+                                  styleClass="wheel-frame-section">
+                                <VBox alignment="TOP_CENTER" minWidth="350.0"
+                                      prefWidth="390.0" maxWidth="420.0"
+                                      spacing="10.0" styleClass="daily-wheel-card">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <VBox spacing="4.0">
+                                            <Label styleClass="reward-section-kicker"
+                                                   text="VẬN MAY MỖI NGÀY" />
+                                            <Label styleClass="reward-section-title"
+                                                   text="Vòng quay thần thú" />
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Label styleClass="wheel-secure-badge"
+                                               text="1 LƯỢT / NGÀY" />
+                                    </HBox>
+
+                                    <StackPane fx:id="dailyWheelContainer"
+                                               minHeight="326.0"
+                                               minWidth="326.0"
+                                               prefHeight="326.0"
+                                               prefWidth="326.0" />
+                                    <Label fx:id="lblWheelStatus"
+                                           alignment="CENTER"
+                                           maxWidth="350.0"
+                                           styleClass="wheel-status"
+                                           text="Đang kiểm tra lượt quay..."
+                                           textAlignment="CENTER"
+                                           wrapText="true" />
+                                    <Button fx:id="btnDailySpin"
+                                            mnemonicParsing="false"
+                                            onAction="#handleDailySpin"
+                                            styleClass="daily-spin-button"
+                                            text="QUAY NGAY  ✦" />
+                                    <Label alignment="CENTER"
+                                           maxWidth="340.0"
+                                           styleClass="wheel-rule-note"
+                                           text="Xu thưởng được cộng thêm theo hạng. Khung trùng sẽ tự đổi thành Xu."
+                                           textAlignment="CENTER"
+                                           wrapText="true" />
+                                </VBox>
+
+                                <VBox minWidth="400.0" spacing="15.0"
+                                      styleClass="avatar-frame-card"
+                                      HBox.hgrow="ALWAYS">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <VBox spacing="4.0">
+                                            <Label styleClass="reward-section-kicker"
+                                                   text="BỘ SƯU TẬP CÁ NHÂN" />
+                                            <Label styleClass="reward-section-title"
+                                                   text="Kho khung avatar" />
+                                            <Label styleClass="reward-section-note"
+                                                   text="Mở theo hạng hoặc săn khung hiếm từ vòng quay." />
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Label fx:id="lblEquippedFrame"
+                                               styleClass="equipped-frame-badge"
+                                               text="Đang dùng: Tinh Khiết" />
+                                    </HBox>
+                                    <FlowPane fx:id="avatarFrameContainer"
+                                              hgap="12.0"
+                                              prefWrapLength="730.0"
+                                              vgap="12.0" />
+                                </VBox>
+                            </HBox>
+
+                            <VBox spacing="14.0" styleClass="reward-section-card">
+                                <HBox alignment="CENTER_LEFT">
+                                    <VBox spacing="4.0">
+                                        <Label styleClass="reward-section-kicker"
+                                               text="NHIỆM VỤ TỰ ĐỘNG" />
+                                        <Label styleClass="reward-section-title"
+                                               text="Làm nhiệm vụ, nhận Xu" />
+                                    </VBox>
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="lblMissionSummary"
+                                           styleClass="mission-summary"
+                                           text="0/4 nhiệm vụ hoàn tất" />
+                                </HBox>
+                                <VBox fx:id="missionsContainer" spacing="11.0" />
+                            </VBox>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+            </StackPane>
+        </VBox>
+    </HBox>
+
+    <Button fx:id="btnFabChat" mnemonicParsing="false"
+            onAction="#toggleFloatingChat" styleClass="chat-fab"
+            text="✦" StackPane.alignment="BOTTOM_RIGHT">
+        <StackPane.margin><Insets bottom="28.0" right="28.0" /></StackPane.margin>
+        <tooltip><Tooltip text="Trợ lý E-Library" /></tooltip>
+    </Button>
+
+    <VBox fx:id="chatPanel" maxHeight="590.0" maxWidth="420.0"
+          prefWidth="420.0" styleClass="chat-panel" visible="false"
+          StackPane.alignment="BOTTOM_RIGHT">
+        <StackPane.margin><Insets bottom="102.0" right="30.0" /></StackPane.margin>
+
+        <VBox spacing="11.0" styleClass="chat-header">
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <StackPane minHeight="38.0" minWidth="38.0" styleClass="chat-logo">
+                    <Label fx:id="lblChatLogo"
+                           styleClass="chat-logo-text" text="✦" />
+                </StackPane>
+                <VBox spacing="2.0">
+                    <Label fx:id="lblChatTitle"
+                           styleClass="chat-title" text="Creative AI" />
+                    <Label fx:id="lblChatStatus"
+                           styleClass="chat-status"
+                           text="●  Trả lời tức thì" />
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button mnemonicParsing="false" onAction="#toggleFloatingChat"
+                        styleClass="chat-close" text="×" />
+            </HBox>
+            <HBox fx:id="chatModeBox" spacing="8.0" />
+        </VBox>
+
+        <Separator styleClass="chat-separator" />
+
+        <ScrollPane fx:id="scrollChat" fitToWidth="true" hbarPolicy="NEVER"
+                    styleClass="chat-scroll" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+            <VBox fx:id="chatMessages" spacing="12.0" styleClass="chat-messages" />
+        </ScrollPane>
+
+        <HBox alignment="CENTER" spacing="10.0" styleClass="chat-input-row">
+            <TextField fx:id="txtChatInput" onAction="#handleSendMessage"
+                       promptText="Hỏi AI hoặc nhắn hỗ trợ..."
+                       styleClass="chat-input" HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#handleSendMessage"
+                    styleClass="chat-send" text="➤" />
+        </HBox>
+    </VBox>
+</StackPane>

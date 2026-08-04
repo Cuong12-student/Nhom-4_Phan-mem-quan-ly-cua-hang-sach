@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="700.0" prefWidth="1000.0" spacing="20.0" style="-fx-background-color: transparent;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="qlchs.controller.BookController">
+   
+   <VBox alignment="CENTER_LEFT" prefHeight="100.0" style="-fx-background-color: linear-gradient(to right, #5e72e4, #825ee4); -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);">
+      <padding><Insets left="30.0" right="30.0" /></padding>
+      <children>
+         <Label text="QUẢN LÝ KHO SÁCH" textFill="white" style="-fx-font-weight: bold; -fx-font-size: 24px;" />
+         <Label text="Thêm, sửa, xóa và tra cứu thông tin sách trong hệ thống" textFill="#e9ecef" style="-fx-font-size: 13px;" />
+      </children>
+   </VBox>
+
+   <VBox spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+      <Label text="THÔNG TIN CHI TIẾT" textFill="#32325d" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+      <GridPane hgap="20" vgap="15">
+         <columnConstraints>
+            <ColumnConstraints percentWidth="50.0" />
+            <ColumnConstraints percentWidth="50.0" />
+         </columnConstraints>
+         <children>
+             <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Mã sách" textFill="#525f7f" style="-fx-font-size: 12px; -fx-font-weight: bold;" />
+                <TextField fx:id="IDSField" promptText="Nhập mã sách..." style="-fx-background-color: #fff; -fx-border-color: #cad1d7; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8;" />
+             </VBox>
+             <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="Tên sách" textFill="#525f7f" style="-fx-font-size: 12px; -fx-font-weight: bold;" />
+                <TextField fx:id="TSField" promptText="Nhập tên sách..." style="-fx-background-color: #fff; -fx-border-color: #cad1d7; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8;" />
+             </VBox>
+             <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label text="Tác giả" textFill="#525f7f" style="-fx-font-size: 12px; -fx-font-weight: bold;" />
+                <TextField fx:id="TGField" promptText="Nhập tác giả..." style="-fx-background-color: #fff; -fx-border-color: #cad1d7; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8;" />
+             </VBox>
+             <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Label text="Giá bán (VNĐ)" textFill="#525f7f" style="-fx-font-size: 12px; -fx-font-weight: bold;" />
+                <TextField fx:id="GiaField" promptText="Nhập giá bán..." style="-fx-background-color: #fff; -fx-border-color: #cad1d7; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8;" />
+             </VBox>
+             <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                <Label text="Số lượng" textFill="#525f7f" style="-fx-font-size: 12px; -fx-font-weight: bold;" />
+                <TextField fx:id="SLField" promptText="Nhập số lượng..." style="-fx-background-color: #fff; -fx-border-color: #cad1d7; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8;" />
+             </VBox>
+         </children>
+      </GridPane>
+      
+      <HBox spacing="10" alignment="CENTER_LEFT">
+         <Button mnemonicParsing="false" onAction="#handleTS" text="➕ Thêm mới" style="-fx-background-color: #2dce89; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4; -fx-padding: 8 20; -fx-cursor: hand;" />
+         <Button mnemonicParsing="false" onAction="#handleSS" text="✏️ Cập nhật" style="-fx-background-color: #fb6340; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4; -fx-padding: 8 20; -fx-cursor: hand;" />
+         <Button mnemonicParsing="false" onAction="#handleXS" text="🗑️ Xóa" style="-fx-background-color: #f5365c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4; -fx-padding: 8 20; -fx-cursor: hand;" />
+         <Button mnemonicParsing="false" onAction="#handleClear" text="🔄 Làm mới" style="-fx-background-color: #8898aa; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4; -fx-padding: 8 20; -fx-cursor: hand;" />
+         <Region HBox.hgrow="ALWAYS" />
+         <TextField fx:id="SearchT" promptText="Tìm theo mã sách..." style="-fx-background-color: #fff; -fx-border-color: #cad1d7; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8;" />
+         <Button mnemonicParsing="false" onAction="#handleTKS" text="🔍 Tìm" style="-fx-background-color: #11cdef; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4; -fx-padding: 8 20; -fx-cursor: hand;" />
+      </HBox>
+   </VBox>
+
+   <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+      <Label text="DANH SÁCH SẢN PHẨM" textFill="#32325d" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+      <TableView fx:id="KHTable" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 10 0 0 0;">
+         <columns>
+            <TableColumn fx:id="MaSColumn" prefWidth="100.0" text="Mã sách" />
+            <TableColumn fx:id="TenSColumn" prefWidth="250.0" text="Tên sách" />
+            <TableColumn fx:id="TacGiaColumn" prefWidth="200.0" text="Tác giả" />
+            <TableColumn fx:id="GiaColumn" prefWidth="150.0" text="Giá (VNĐ)" />
+            <TableColumn fx:id="SLColumn" prefWidth="100.0" text="Số lượng" />
+         </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+   </VBox>
+</VBox>

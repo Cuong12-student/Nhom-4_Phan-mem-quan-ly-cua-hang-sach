@@ -1,0 +1,376 @@
+.topup-root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: rgba(2,5,12,0.70);
+    -fx-padding: 15;
+}
+
+.topup-window {
+    -fx-background-color: linear-gradient(to bottom right, #0d1324, #080d19);
+    -fx-background-radius: 30;
+    -fx-border-color: rgba(139,124,246,0.25);
+    -fx-border-radius: 30;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.74), 58, 0.30, 0, 18);
+}
+
+.topup-header {
+    -fx-padding: 17 21 15 21;
+    -fx-border-color: transparent transparent rgba(255,255,255,0.07) transparent;
+}
+
+.topup-brand {
+    -fx-background-color: linear-gradient(to bottom right, #8a7cff, #4f46e5);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(255,255,255,0.30);
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(three-pass-box, rgba(91,92,240,0.44), 18, 0.18, 0, 5);
+}
+
+.topup-brand-text {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: 900;
+}
+
+.topup-header-kicker,
+.topup-section-kicker {
+    -fx-text-fill: #9185ff;
+    -fx-font-size: 8.5px;
+    -fx-font-weight: 900;
+}
+
+.topup-header-title {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: 900;
+}
+
+.topup-wallet-kicker {
+    -fx-text-fill: #6f7b98;
+    -fx-font-size: 7.5px;
+    -fx-font-weight: 900;
+}
+
+.topup-wallet-value {
+    -fx-text-fill: #6ee7b7;
+    -fx-font-size: 14px;
+    -fx-font-weight: 900;
+}
+
+.topup-close-button {
+    -fx-background-color: rgba(255,255,255,0.065);
+    -fx-background-radius: 50;
+    -fx-text-fill: #b8c2dc;
+    -fx-font-size: 14px;
+    -fx-font-weight: 900;
+    -fx-min-height: 37;
+    -fx-min-width: 37;
+    -fx-cursor: hand;
+}
+
+.topup-close-button:hover {
+    -fx-background-color: rgba(244,63,94,0.16);
+    -fx-text-fill: #fb7185;
+}
+
+.topup-content {
+    -fx-padding: 19 22 23 22;
+}
+
+.topup-section-title {
+    -fx-text-fill: #f5f6ff;
+    -fx-font-size: 20px;
+    -fx-font-weight: 900;
+}
+
+.topup-section-copy,
+.topup-field-hint,
+.topup-method-detail,
+.topup-security-copy,
+.topup-policy {
+    -fx-text-fill: #7f8ba8;
+    -fx-font-size: 9.5px;
+}
+
+.topup-package-card {
+    -fx-background-color: linear-gradient(to bottom right,
+        rgba(255,255,255,0.055), rgba(255,255,255,0.025));
+    -fx-background-radius: 17;
+    -fx-border-color: rgba(255,255,255,0.075);
+    -fx-border-radius: 17;
+    -fx-padding: 13 14;
+    -fx-min-width: 138;
+    -fx-pref-width: 138;
+    -fx-min-height: 83;
+    -fx-cursor: hand;
+}
+
+.topup-package-card:hover {
+    -fx-translate-y: -2;
+    -fx-border-color: rgba(139,124,246,0.30);
+}
+
+.topup-package-card.selected {
+    -fx-background-color: linear-gradient(to bottom right,
+        rgba(117,104,247,0.28), rgba(79,70,229,0.12));
+    -fx-border-color: #8b7cf6;
+    -fx-effect: dropshadow(three-pass-box, rgba(91,92,240,0.24), 16, 0.14, 0, 5);
+}
+
+.topup-package-xu {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: 900;
+}
+
+.topup-package-money {
+    -fx-text-fill: #8793af;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+
+.topup-package-badge {
+    -fx-background-color: rgba(245,185,66,0.12);
+    -fx-background-radius: 9;
+    -fx-text-fill: #f7c873;
+    -fx-font-size: 7px;
+    -fx-font-weight: 900;
+    -fx-padding: 3 6;
+}
+
+.topup-custom-box,
+.topup-summary-card {
+    -fx-background-color: rgba(255,255,255,0.035);
+    -fx-background-radius: 17;
+    -fx-border-color: rgba(255,255,255,0.065);
+    -fx-border-radius: 17;
+    -fx-padding: 12 14;
+}
+
+.topup-field-label,
+.topup-summary-kicker {
+    -fx-text-fill: #747f9b;
+    -fx-font-size: 8px;
+    -fx-font-weight: 900;
+}
+
+.topup-input {
+    -fx-background-color: rgba(255,255,255,0.055);
+    -fx-background-radius: 13;
+    -fx-border-color: rgba(255,255,255,0.075);
+    -fx-border-radius: 13;
+    -fx-text-fill: #f4f6ff;
+    -fx-prompt-text-fill: rgba(178,188,215,0.42);
+    -fx-font-size: 11px;
+    -fx-padding: 11 13;
+}
+
+.topup-input:focused {
+    -fx-border-color: #8175ff;
+    -fx-background-color: rgba(139,124,246,0.08);
+}
+
+.topup-summary-money {
+    -fx-text-fill: #dce2f4;
+    -fx-font-size: 15px;
+    -fx-font-weight: 900;
+}
+
+.topup-summary-xu {
+    -fx-text-fill: #6ee7b7;
+    -fx-font-size: 20px;
+    -fx-font-weight: 900;
+}
+
+.topup-summary-arrow {
+    -fx-text-fill: #8b7cf6;
+    -fx-font-size: 22px;
+    -fx-font-weight: 900;
+}
+
+.topup-rank-hint {
+    -fx-background-color: rgba(139,124,246,0.09);
+    -fx-background-radius: 13;
+    -fx-text-fill: #aaa2e9;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 12;
+}
+
+.topup-payment-card {
+    -fx-background-color: linear-gradient(to bottom right,
+        rgba(25,34,64,0.88), rgba(13,20,39,0.94));
+    -fx-background-radius: 23;
+    -fx-border-color: rgba(139,124,246,0.17);
+    -fx-border-radius: 23;
+    -fx-padding: 17;
+}
+
+.topup-method-button {
+    -fx-background-color: rgba(255,255,255,0.045);
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(255,255,255,0.065);
+    -fx-border-radius: 12;
+    -fx-text-fill: #8995b1;
+    -fx-font-size: 9px;
+    -fx-font-weight: 900;
+    -fx-padding: 8 11;
+    -fx-cursor: hand;
+}
+
+.topup-method-button:hover,
+.topup-method-button.selected,
+.topup-method-button:selected {
+    -fx-background-color: rgba(139,124,246,0.17);
+    -fx-border-color: rgba(139,124,246,0.38);
+    -fx-text-fill: white;
+}
+
+.topup-method-preview {
+    -fx-background-color: rgba(255,255,255,0.035);
+    -fx-background-radius: 17;
+    -fx-padding: 13;
+}
+
+.topup-method-icon-shell {
+    -fx-background-color: linear-gradient(to bottom right, #7568f7, #4f46e5);
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(three-pass-box, rgba(91,92,240,0.30), 15, 0.14, 0, 4);
+}
+
+.topup-method-icon {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: 900;
+}
+
+.topup-method-title {
+    -fx-text-fill: #f1f4ff;
+    -fx-font-size: 13px;
+    -fx-font-weight: 900;
+}
+
+.topup-security-box {
+    -fx-background-color: rgba(16,185,129,0.075);
+    -fx-background-radius: 15;
+    -fx-border-color: rgba(52,211,153,0.13);
+    -fx-border-radius: 15;
+    -fx-padding: 11 13;
+}
+
+.topup-security-title {
+    -fx-text-fill: #63d8a1;
+    -fx-font-size: 8.5px;
+    -fx-font-weight: 900;
+}
+
+.topup-status {
+    -fx-background-radius: 12;
+    -fx-font-size: 9.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 11;
+}
+
+.topup-status.error {
+    -fx-background-color: rgba(244,63,94,0.10);
+    -fx-text-fill: #fb7185;
+}
+
+.topup-status.success {
+    -fx-background-color: rgba(16,185,129,0.10);
+    -fx-text-fill: #6ee7b7;
+}
+
+.topup-confirm-button {
+    -fx-background-color: linear-gradient(to right, #7568f7, #4f46e5);
+    -fx-background-radius: 15;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: 900;
+    -fx-padding: 12 15;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(91,92,240,0.34), 18, 0.16, 0, 5);
+}
+
+.topup-confirm-button:hover {
+    -fx-translate-y: -1;
+    -fx-background-color: linear-gradient(to right, #8b7cf6, #6257f4);
+}
+
+/* Giai đoạn 9: Nạp Xu đồng bộ chế độ sáng */
+.topup-root.light-mode {
+    -fx-background-color: rgba(40,50,78,0.18);
+}
+
+.topup-root.light-mode .topup-window {
+    -fx-background-color: linear-gradient(to bottom right, #ffffff, #f3f5fa);
+    -fx-border-color: #d9deea;
+    -fx-effect: dropshadow(three-pass-box,
+        rgba(40,50,78,0.27), 46, 0.22, 0, 15);
+}
+
+.topup-root.light-mode .topup-header {
+    -fx-border-color: transparent transparent #e1e5ee transparent;
+}
+
+.topup-root.light-mode .topup-header-title,
+.topup-root.light-mode .topup-section-title,
+.topup-root.light-mode .topup-package-xu,
+.topup-root.light-mode .topup-summary-money,
+.topup-root.light-mode .topup-method-title {
+    -fx-text-fill: #252c42;
+}
+
+.topup-root.light-mode .topup-section-copy,
+.topup-root.light-mode .topup-field-hint,
+.topup-root.light-mode .topup-method-detail,
+.topup-root.light-mode .topup-security-copy,
+.topup-root.light-mode .topup-policy,
+.topup-root.light-mode .topup-package-money {
+    -fx-text-fill: #737e96;
+}
+
+.topup-root.light-mode .topup-close-button {
+    -fx-background-color: #eef1f6;
+    -fx-text-fill: #68738b;
+}
+
+.topup-root.light-mode .topup-package-card,
+.topup-root.light-mode .topup-custom-box,
+.topup-root.light-mode .topup-summary-card,
+.topup-root.light-mode .topup-method-preview {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dfe4ed;
+}
+
+.topup-root.light-mode .topup-package-card.selected {
+    -fx-background-color: linear-gradient(to bottom right,
+        rgba(117,104,247,0.18), rgba(79,70,229,0.07));
+    -fx-border-color: #8b7cf6;
+}
+
+.topup-root.light-mode .topup-input {
+    -fx-background-color: #f0f2f7;
+    -fx-border-color: #d9deea;
+    -fx-text-fill: #252c42;
+    -fx-prompt-text-fill: #8f98ac;
+}
+
+.topup-root.light-mode .topup-payment-card {
+    -fx-background-color: linear-gradient(to bottom right, #ffffff, #eef1f7);
+    -fx-border-color: #d9deea;
+}
+
+.topup-root.light-mode .topup-method-button {
+    -fx-background-color: #f0f2f7;
+    -fx-border-color: #dfe4ed;
+    -fx-text-fill: #68738b;
+}
+
+.topup-root.light-mode .topup-method-button:hover,
+.topup-root.light-mode .topup-method-button.selected,
+.topup-root.light-mode .topup-method-button:selected {
+    -fx-background-color: #eeecff;
+    -fx-border-color: #a9a0fa;
+    -fx-text-fill: #5147c6;
+}

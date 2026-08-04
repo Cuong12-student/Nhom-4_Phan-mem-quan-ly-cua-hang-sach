@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="700.0" prefWidth="1000.0" spacing="20.0" style="-fx-background-color: transparent;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="qlchs.controller.EmployeeController">
+   
+   <VBox alignment="CENTER_LEFT" prefHeight="100.0" style="-fx-background-color: linear-gradient(to right, #11cdef, #1171ef); -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);">
+      <padding><Insets left="30.0" right="30.0" /></padding>
+      <children>
+         <Label text="QUẢN TRỊ NHÂN SỰ" textFill="white" style="-fx-font-weight: bold; -fx-font-size: 24px;" />
+         <Label text="Cấp phát tài khoản Admin &amp; Phân quyền hệ thống" textFill="#e9ecef" style="-fx-font-size: 13px;" />
+      </children>
+   </VBox>
+
+   <VBox spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+      
+      <HBox spacing="20.0">
+         <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+            <Label text="Mã NV" textFill="#525f7f" style="-fx-font-weight: bold;" />
+            <TextField fx:id="txtEmployeeId" promptText="ID tự động..." style="-fx-background-radius: 8; -fx-padding: 8;" />
+         </VBox>
+         <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+            <Label text="Tên Nhân Viên" textFill="#525f7f" style="-fx-font-weight: bold;" />
+            <TextField fx:id="txtEmployeeName" promptText="Họ và tên..." style="-fx-background-radius: 8; -fx-padding: 8;" />
+         </VBox>
+         <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+            <Label text="Tài khoản App" textFill="#525f7f" style="-fx-font-weight: bold;" />
+            <TextField fx:id="txtUsername" promptText="Username..." style="-fx-background-radius: 8; -fx-padding: 8;" />
+         </VBox>
+         <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+            <Label text="Mật khẩu" textFill="#f5365c" style="-fx-font-weight: bold;" />
+            <TextField fx:id="txtPassword" promptText="Password..." style="-fx-background-radius: 8; -fx-padding: 8;" />
+         </VBox>
+      </HBox>
+
+      <HBox spacing="20.0">
+         <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+            <Label text="Số điện thoại" textFill="#525f7f" style="-fx-font-weight: bold;" />
+            <TextField fx:id="txtPhone" promptText="SĐT..." style="-fx-background-radius: 8; -fx-padding: 8;" />
+         </VBox>
+         <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+            <Label text="Địa chỉ" textFill="#525f7f" style="-fx-font-weight: bold;" />
+            <TextField fx:id="txtAddress" promptText="Địa chỉ..." style="-fx-background-radius: 8; -fx-padding: 8;" />
+         </VBox>
+         <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+            <Label text="Phân quyền (Role)" textFill="#11cdef" style="-fx-font-weight: bold;" />
+            <ComboBox fx:id="cbRole" maxWidth="Infinity" style="-fx-background-color: white; -fx-border-color: #dee2e6; -fx-border-radius: 8; -fx-padding: 3;" />
+         </VBox>
+         <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+            <Label text="Trạng thái" textFill="#2dce89" style="-fx-font-weight: bold;" />
+            <ComboBox fx:id="cbStatus" maxWidth="Infinity" style="-fx-background-color: white; -fx-border-color: #dee2e6; -fx-border-radius: 8; -fx-padding: 3;" />
+         </VBox>
+      </HBox>
+
+      <HBox spacing="10">
+         <Button onAction="#handleAdd" mnemonicParsing="false" style="-fx-background-color: #11cdef; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 8 20;" text="➕ Thêm Mới &amp; Cấp Acc" />
+         <Button onAction="#handleUpdate" mnemonicParsing="false" style="-fx-background-color: #fb6340; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 8 20;" text="✏️ Cập nhật Hồ sơ" />
+         <Button onAction="#handleDelete" mnemonicParsing="false" style="-fx-background-color: #f5365c; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 8 20;" text="🔒 Đuổi việc (Khóa Acc)" />
+         <Button onAction="#handleClear" mnemonicParsing="false" style="-fx-background-color: #8898aa; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 8 20;" text="🔄 Làm mới" />
+      </HBox>
+   </VBox>
+
+   <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+      <Label text="DANH SÁCH NHÂN SỰ &amp; TÀI KHOẢN" textFill="#32325d" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 0 0 15 0;" />
+      <TableView fx:id="tblEmployees" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+        <columns>
+          <TableColumn fx:id="colEmployeeId" prefWidth="50.0" text="Mã NV" />
+          <TableColumn fx:id="colEmployeeName" prefWidth="180.0" text="Tên Nhân Sự" />
+          <TableColumn fx:id="colUsername" prefWidth="120.0" text="Tài Khoản App" />
+          <TableColumn fx:id="colRole" prefWidth="100.0" text="Quyền" />
+          <TableColumn fx:id="colPhone" prefWidth="120.0" text="SĐT" />
+          <TableColumn fx:id="colStatus" prefWidth="120.0" text="Trạng Thái" />
+        </columns>
+         <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+      </TableView>
+   </VBox>
+</VBox>

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="topUpRoot" prefHeight="740.0" prefWidth="1120.0"
+           styleClass="topup-root" stylesheets="@topup.css"
+           xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="qlchs.controller.TopUpController">
+
+    <VBox maxHeight="710.0" maxWidth="1080.0"
+          minHeight="650.0" minWidth="940.0"
+          prefHeight="710.0" prefWidth="1080.0"
+          styleClass="topup-window">
+        <HBox alignment="CENTER_LEFT" spacing="13.0"
+              styleClass="topup-header">
+            <StackPane minHeight="43.0" minWidth="43.0"
+                       prefHeight="43.0" prefWidth="43.0"
+                       styleClass="topup-brand">
+                <Label styleClass="topup-brand-text" text="Xu" />
+            </StackPane>
+            <VBox spacing="2.0">
+                <Label styleClass="topup-header-kicker"
+                       text="CREATIVE WALLET" />
+                <Label styleClass="topup-header-title"
+                       text="Nạp Xu an toàn" />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <VBox alignment="CENTER_RIGHT" spacing="2.0">
+                <Label styleClass="topup-wallet-kicker"
+                       text="SỐ DƯ HIỆN TẠI" />
+                <Label fx:id="lblWallet"
+                       styleClass="topup-wallet-value"
+                       text="0 Xu" />
+            </VBox>
+            <Button mnemonicParsing="false" onAction="#handleClose"
+                    styleClass="topup-close-button" text="✕" />
+        </HBox>
+
+        <HBox spacing="18.0" styleClass="topup-content"
+              VBox.vgrow="ALWAYS">
+            <VBox spacing="15.0" HBox.hgrow="ALWAYS">
+                <VBox spacing="4.0">
+                    <Label styleClass="topup-section-kicker"
+                           text="BƯỚC 1" />
+                    <Label styleClass="topup-section-title"
+                           text="Chọn gói Creative Xu" />
+                    <Label styleClass="topup-section-copy"
+                           text="100 VNĐ = 1 Xu • Số Xu được cộng ngay sau khi giao dịch hợp lệ." />
+                </VBox>
+
+                <FlowPane fx:id="packageContainer" hgap="10.0"
+                          prefWrapLength="600.0" vgap="10.0" />
+
+                <VBox spacing="7.0" styleClass="topup-custom-box">
+                    <Label styleClass="topup-field-label"
+                           text="HOẶC NHẬP SỐ TIỀN KHÁC" />
+                    <TextField fx:id="txtCustomAmount"
+                               promptText="Từ 50.000 đến 50.000.000 VNĐ"
+                               styleClass="topup-input" />
+                    <Label styleClass="topup-field-hint"
+                           text="Số tiền phải là bội số của 10.000 VNĐ." />
+                </VBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="16.0"
+                      styleClass="topup-summary-card">
+                    <VBox spacing="3.0">
+                        <Label styleClass="topup-summary-kicker"
+                               text="BẠN THANH TOÁN" />
+                        <Label fx:id="lblMoneyPreview"
+                               styleClass="topup-summary-money"
+                               text="100.000 VNĐ" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label styleClass="topup-summary-arrow" text="→" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <VBox alignment="CENTER_RIGHT" spacing="3.0">
+                        <Label styleClass="topup-summary-kicker"
+                               text="XU NHẬN ĐƯỢC" />
+                        <Label fx:id="lblXuPreview"
+                               styleClass="topup-summary-xu"
+                               text="1.000 Xu" />
+                    </VBox>
+                </HBox>
+                <Label fx:id="lblRankHint"
+                       styleClass="topup-rank-hint"
+                       text="Xu nạp được cộng vào tiến độ Rank."
+                       wrapText="true" />
+            </VBox>
+
+            <VBox minWidth="390.0" prefWidth="390.0"
+                  spacing="14.0" styleClass="topup-payment-card">
+                <VBox spacing="4.0">
+                    <Label styleClass="topup-section-kicker"
+                           text="BƯỚC 2" />
+                    <Label styleClass="topup-section-title"
+                           text="Phương thức thanh toán" />
+                </VBox>
+
+                <FlowPane hgap="8.0" vgap="8.0">
+                    <ToggleButton fx:id="btnVietQr"
+                                  mnemonicParsing="false"
+                                  styleClass="topup-method-button"
+                                  text="VietQR" />
+                    <ToggleButton fx:id="btnMomo"
+                                  mnemonicParsing="false"
+                                  styleClass="topup-method-button"
+                                  text="MoMo" />
+                    <ToggleButton fx:id="btnBankCard"
+                                  mnemonicParsing="false"
+                                  styleClass="topup-method-button"
+                                  text="Thẻ ngân hàng" />
+                    <ToggleButton fx:id="btnScratchCard"
+                                  mnemonicParsing="false"
+                                  styleClass="topup-method-button"
+                                  text="Thẻ cào" />
+                </FlowPane>
+
+                <HBox alignment="CENTER_LEFT" spacing="13.0"
+                      styleClass="topup-method-preview">
+                    <StackPane minHeight="56.0" minWidth="56.0"
+                               prefHeight="56.0" prefWidth="56.0"
+                               styleClass="topup-method-icon-shell">
+                        <Label fx:id="lblMethodIcon"
+                               styleClass="topup-method-icon"
+                               text="QR" />
+                    </StackPane>
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblMethodTitle"
+                               styleClass="topup-method-title"
+                               text="Chuyển khoản VietQR" />
+                        <Label fx:id="lblMethodDetail" maxWidth="280.0"
+                               styleClass="topup-method-detail"
+                               text="Quét QR và nhập mã giao dịch."
+                               wrapText="true" />
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="7.0">
+                    <Label fx:id="lblReferenceHint"
+                           styleClass="topup-field-label"
+                           text="MÃ GIAO DỊCH" />
+                    <TextField fx:id="txtReference"
+                               promptText="Ví dụ: VQR240726839201"
+                               styleClass="topup-input" />
+                </VBox>
+
+                <VBox spacing="5.0" styleClass="topup-security-box">
+                    <Label styleClass="topup-security-title"
+                           text="✓ CHỐNG CỘNG TRÙNG GIAO DỊCH" />
+                    <Label styleClass="topup-security-copy"
+                           text="Mỗi mã thanh toán chỉ được cộng Xu một lần. Ví, EXP, Rank và lịch sử được cập nhật trong cùng một transaction."
+                           wrapText="true" />
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS" />
+                <Label fx:id="lblStatus" managed="false"
+                       styleClass="topup-status" text=""
+                       visible="false" wrapText="true" />
+                <Button fx:id="btnConfirm"
+                        maxWidth="1.7976931348623157E308"
+                        mnemonicParsing="false"
+                        onAction="#handleConfirm"
+                        styleClass="topup-confirm-button"
+                        text="Xác nhận Nạp Xu" />
+                <Label alignment="CENTER" maxWidth="1.7976931348623157E308"
+                       styleClass="topup-policy"
+                       text="Bằng việc xác nhận, bạn đồng ý với quy định ví Creative Xu."
+                       wrapText="true" />
+            </VBox>
+        </HBox>
+    </VBox>
+</StackPane>

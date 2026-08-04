@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.GaussianBlur?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<StackPane fx:id="rootPane"
+           minHeight="620.0" minWidth="980.0"
+           prefHeight="700.0" prefWidth="1180.0"
+           stylesheets="@login.css"
+           styleClass="login-root"
+           xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="qlchs.controller.AdminController">
+
+    <ImageView fx:id="backgroundImage" fitHeight="700.0" fitWidth="1180.0" preserveRatio="false">
+        <image>
+            <Image url="@assets/login-library.png" />
+        </image>
+    </ImageView>
+
+    <Region maxHeight="Infinity" maxWidth="Infinity" styleClass="scene-shade" />
+
+    <Circle fx:id="orbOne" fill="#6366F1" opacity="0.16" radius="150.0"
+            StackPane.alignment="TOP_RIGHT" translateX="-80.0" translateY="-60.0">
+        <effect><GaussianBlur radius="72.0" /></effect>
+    </Circle>
+    <Circle fx:id="orbTwo" fill="#0EA5E9" opacity="0.12" radius="130.0"
+            StackPane.alignment="BOTTOM_LEFT" translateX="70.0" translateY="70.0">
+        <effect><GaussianBlur radius="68.0" /></effect>
+    </Circle>
+    <Circle fx:id="orbThree" fill="#F59E0B" opacity="0.08" radius="95.0"
+            StackPane.alignment="CENTER" translateX="120.0" translateY="190.0">
+        <effect><GaussianBlur radius="62.0" /></effect>
+    </Circle>
+
+    <GridPane maxHeight="Infinity" maxWidth="1180.0">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="56.0" />
+            <ColumnConstraints percentWidth="44.0" />
+        </columnConstraints>
+
+        <VBox fx:id="heroContent" alignment="CENTER_LEFT" maxWidth="590.0" spacing="20.0"
+              GridPane.columnIndex="0">
+            <GridPane.margin>
+                <Insets bottom="54.0" left="74.0" right="46.0" top="54.0" />
+            </GridPane.margin>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <StackPane minHeight="50.0" minWidth="50.0" prefHeight="50.0" prefWidth="50.0"
+                           styleClass="brand-mark">
+                    <Label styleClass="brand-mark-text" text="CB" />
+                </StackPane>
+                <VBox spacing="1.0">
+                    <Label styleClass="brand-name" text="CREATIVE BOOK" />
+                    <Label styleClass="brand-caption" text="BOOKSTORE • E-LIBRARY" />
+                </VBox>
+            </HBox>
+
+            <Region minHeight="12.0" />
+
+            <Label fx:id="lblHeroEyebrow" styleClass="eyebrow" text="KHÔNG GIAN ĐỌC SÁCH THẾ HỆ MỚI" />
+            <Label fx:id="lblHeroTitle" maxWidth="560.0" styleClass="hero-title"
+                   text="Chạm vào tri thức.&#10;Mở ra thế giới." wrapText="true" />
+            <Label fx:id="lblHeroSubtitle" maxWidth="540.0" styleClass="hero-subtitle"
+                   text="Khám phá kho sách, thuê hoặc sở hữu tác phẩm yêu thích và kết nối với cửa hàng trong một trải nghiệm duy nhất."
+                   wrapText="true" />
+
+            <HBox spacing="10.0">
+                <HBox alignment="CENTER" spacing="8.0" styleClass="feature-chip">
+                    <Label styleClass="feature-icon" text="✦" />
+                    <Label styleClass="feature-text" text="Kho sách chọn lọc" />
+                </HBox>
+                <HBox alignment="CENTER" spacing="8.0" styleClass="feature-chip">
+                    <Label styleClass="feature-icon" text="◎" />
+                    <Label styleClass="feature-text" text="Thuê &amp; mua bằng Xu" />
+                </HBox>
+                <HBox alignment="CENTER" spacing="8.0" styleClass="feature-chip">
+                    <Label styleClass="feature-icon" text="◈" />
+                    <Label styleClass="feature-text" text="Hỗ trợ trực tiếp" />
+                </HBox>
+            </HBox>
+
+            <Region minHeight="7.0" />
+
+            <Button fx:id="btnGuestExplore" mnemonicParsing="false"
+                    onAction="#handleGuestPreview"
+                    styleClass="guest-button"
+                    text="Khám phá E-Library ngay   →" />
+            <Label maxWidth="500.0" styleClass="guest-note"
+                   text="Không cần tài khoản để xem cửa hàng. Chỉ đăng nhập khi bạn muốn thuê hoặc mua sách."
+                   wrapText="true" />
+
+            <Region VBox.vgrow="ALWAYS" />
+            <Label styleClass="copyright-text" text="© 2026 Creative Book • Đọc nhiều hơn, đi xa hơn." />
+        </VBox>
+
+        <StackPane fx:id="formViewport" alignment="CENTER" maxHeight="610.0" maxWidth="456.0"
+                   prefHeight="600.0" prefWidth="438.0" styleClass="glass-card"
+                   GridPane.columnIndex="1">
+            <GridPane.margin>
+                <Insets bottom="45.0" left="20.0" right="56.0" top="45.0" />
+            </GridPane.margin>
+
+            <VBox fx:id="loginForm" alignment="CENTER_LEFT" maxWidth="360.0" spacing="15.0">
+                <Label styleClass="form-kicker" text="CHÀO MỪNG TRỞ LẠI" />
+                <Label styleClass="form-title" text="Đăng nhập" />
+                <Label maxWidth="350.0" styleClass="form-subtitle"
+                       text="Tiếp tục công việc hoặc trở lại thư viện của bạn." wrapText="true" />
+
+                <Region minHeight="5.0" />
+
+                <VBox spacing="7.0">
+                    <Label styleClass="field-label" text="Tài khoản" />
+                    <HBox fx:id="loginUserShell" alignment="CENTER_LEFT" spacing="9.0" styleClass="input-shell">
+                        <Label styleClass="input-icon" text="●" />
+                        <TextField fx:id="txtUsername" onAction="#handleLogin"
+                                   promptText="Nhập tên đăng nhập" styleClass="form-input"
+                                   HBox.hgrow="ALWAYS" />
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="7.0">
+                    <Label styleClass="field-label" text="Mật khẩu" />
+                    <HBox fx:id="loginPasswordShell" alignment="CENTER_LEFT" spacing="9.0" styleClass="input-shell">
+                        <Label styleClass="input-icon" text="◆" />
+                        <StackPane HBox.hgrow="ALWAYS">
+                            <PasswordField fx:id="txtPassword" onAction="#handleLogin"
+                                           promptText="Nhập mật khẩu" styleClass="form-input" />
+                            <TextField fx:id="txtPasswordVisible" onAction="#handleLogin"
+                                       promptText="Nhập mật khẩu" styleClass="form-input"
+                                       managed="false" visible="false" />
+                        </StackPane>
+                        <Button fx:id="btnToggleLoginPassword" mnemonicParsing="false"
+                                onAction="#toggleLoginPassword"
+                                styleClass="eye-button" text="◉" />
+                    </HBox>
+                </VBox>
+
+                <Label fx:id="lblMessage" maxWidth="360.0" styleClass="error-label" wrapText="true" />
+
+                <Button fx:id="btnLogin" maxWidth="Infinity" mnemonicParsing="false"
+                        onAction="#handleLogin" styleClass="primary-button"
+                        text="ĐĂNG NHẬP   →" />
+
+                <HBox alignment="CENTER" maxWidth="Infinity" spacing="5.0">
+                    <Label styleClass="footer-question" text="Chưa có tài khoản khách hàng?" />
+                    <Button mnemonicParsing="false" onAction="#slideToSignUp"
+                            styleClass="link-button" text="Tạo tài khoản" />
+                </HBox>
+
+                <HBox alignment="CENTER" maxWidth="Infinity" spacing="12.0">
+                    <Region HBox.hgrow="ALWAYS" styleClass="form-line" />
+                    <Label styleClass="or-label" text="HOẶC" />
+                    <Region HBox.hgrow="ALWAYS" styleClass="form-line" />
+                </HBox>
+
+                <Button maxWidth="Infinity" mnemonicParsing="false"
+                        onAction="#handleGuestPreview" styleClass="secondary-button"
+                        text="Xem cửa hàng không cần đăng nhập" />
+            </VBox>
+
+            <VBox fx:id="registerForm" alignment="CENTER_LEFT" managed="false"
+                  maxWidth="360.0" spacing="7.0" visible="false">
+                <Label styleClass="form-kicker" text="THÀNH VIÊN CREATIVE BOOK" />
+                <Label styleClass="form-title-small" text="Tạo tài khoản" />
+                <Label maxWidth="350.0" styleClass="form-subtitle"
+                       text="Đăng ký tài khoản khách hàng để thuê, mua và lưu sách." wrapText="true" />
+
+                <VBox spacing="6.0">
+                    <Label styleClass="field-label" text="Họ và tên" />
+                    <HBox fx:id="regNameShell" alignment="CENTER_LEFT" spacing="9.0" styleClass="input-shell, compact">
+                        <Label styleClass="input-icon" text="●" />
+                        <TextField fx:id="txtRegName" promptText="Nguyễn Văn A"
+                                   styleClass="form-input" HBox.hgrow="ALWAYS" />
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label styleClass="field-label" text="Số điện thoại" />
+                    <HBox fx:id="regPhoneShell" alignment="CENTER_LEFT" spacing="9.0" styleClass="input-shell, compact">
+                        <Label styleClass="input-icon" text="☎" />
+                        <TextField fx:id="txtRegPhone" promptText="09xxxxxxxx"
+                                   styleClass="form-input" HBox.hgrow="ALWAYS" />
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label styleClass="field-label" text="Tên đăng nhập" />
+                    <HBox fx:id="regUserShell" alignment="CENTER_LEFT" spacing="9.0" styleClass="input-shell, compact">
+                        <Label styleClass="input-icon" text="\@" />
+                        <TextField fx:id="txtRegUsername" promptText="Tối thiểu 3 ký tự"
+                                   styleClass="form-input" HBox.hgrow="ALWAYS" />
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label styleClass="field-label" text="Mật khẩu" />
+                    <HBox fx:id="regPasswordShell" alignment="CENTER_LEFT" spacing="9.0" styleClass="input-shell, compact">
+                        <Label styleClass="input-icon" text="◆" />
+                        <StackPane HBox.hgrow="ALWAYS">
+                            <PasswordField fx:id="txtRegPassword" promptText="Tối thiểu 6 ký tự"
+                                           styleClass="form-input" />
+                            <TextField fx:id="txtRegPasswordVisible" promptText="Tối thiểu 6 ký tự"
+                                       styleClass="form-input" managed="false" visible="false" />
+                        </StackPane>
+                        <Button fx:id="btnToggleRegisterPassword" mnemonicParsing="false"
+                                onAction="#toggleRegisterPassword"
+                                styleClass="eye-button" text="◉" />
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label styleClass="field-label" text="Xác nhận mật khẩu" />
+                    <HBox fx:id="regConfirmShell" alignment="CENTER_LEFT" spacing="9.0" styleClass="input-shell, compact">
+                        <Label styleClass="input-icon" text="✓" />
+                        <StackPane HBox.hgrow="ALWAYS">
+                            <PasswordField fx:id="txtRegConfirm" onAction="#handleRegisterAction"
+                                           promptText="Nhập lại mật khẩu" styleClass="form-input" />
+                            <TextField fx:id="txtRegConfirmVisible" onAction="#handleRegisterAction"
+                                       promptText="Nhập lại mật khẩu" styleClass="form-input"
+                                       managed="false" visible="false" />
+                        </StackPane>
+                    </HBox>
+                </VBox>
+
+                <Label fx:id="lblRegMessage" maxWidth="360.0" styleClass="error-label" wrapText="true" />
+
+                <Button fx:id="btnRegister" maxWidth="Infinity" mnemonicParsing="false"
+                        onAction="#handleRegisterAction" styleClass="primary-button"
+                        text="TẠO TÀI KHOẢN   →" />
+
+                <HBox alignment="CENTER" maxWidth="Infinity" spacing="5.0">
+                    <Label styleClass="footer-question" text="Bạn đã có tài khoản?" />
+                    <Button mnemonicParsing="false" onAction="#slideToSignIn"
+                            styleClass="link-button" text="Quay lại đăng nhập" />
+                </HBox>
+            </VBox>
+        </StackPane>
+    </GridPane>
+</StackPane>

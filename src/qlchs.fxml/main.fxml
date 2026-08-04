@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1100.0" style="-fx-background-color: #f8f9fa;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="qlchs.controller.MainController">
+   
+   <left>
+      <VBox prefHeight="700.0" prefWidth="250.0" spacing="8" style="-fx-background-color: #1a2035; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);">
+         <children>
+            <VBox alignment="CENTER" prefHeight="80.0" spacing="5" style="-fx-border-color: rgba(255,255,255,0.1); -fx-border-width: 0 0 1 0;">
+               <children>
+                  <Label text="CREATIVE BOOK" textFill="white" style="-fx-font-weight: bold; -fx-letter-spacing: 1px;"><font><Font name="Segoe UI Bold" size="20.0" /></font></Label>
+                  <Label text="ADMINISTRATOR PANEL" textFill="#00bcd4" style="-fx-font-weight: bold;"><font><Font name="Segoe UI" size="10.0" /></font></Label>
+               </children>
+            </VBox>
+            
+            <Label text="MAIN PAGES" textFill="#a0a5b5" style="-fx-font-weight: bold;"><font><Font size="11.0" /></font><VBox.margin><Insets bottom="5.0" left="20.0" top="15.0" /></VBox.margin></Label>
+            
+            <Button mnemonicParsing="false" onAction="#openDashboard" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: #00bcd4; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 0 0 0 20;" text="📊   Dashboard">
+               <VBox.margin><Insets left="15.0" right="15.0" /></VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#openBook" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: transparent; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-text-fill: #b2b7c6; -fx-font-size: 13px; -fx-padding: 0 0 0 20;" text="📖   Quản lý Sách">
+               <VBox.margin><Insets left="15.0" right="15.0" /></VBox.margin>
+            </Button>
+            
+            <Button mnemonicParsing="false" onAction="#openStatistics" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: transparent; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-text-fill: #b2b7c6; -fx-font-size: 13px; -fx-padding: 0 0 0 20;" text="📈   Thống kê Doanh thu">
+               <VBox.margin><Insets left="15.0" right="15.0" /></VBox.margin>
+            </Button>
+            
+            <Button mnemonicParsing="false" onAction="#openOrder" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: transparent; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-text-fill: #b2b7c6; -fx-font-size: 13px; -fx-padding: 0 0 0 20;" text="🛒   Bán hàng &amp; Hóa đơn">
+               <VBox.margin><Insets left="15.0" right="15.0" /></VBox.margin>
+            </Button>
+            
+            <Label text="MANAGEMENT" textFill="#a0a5b5" style="-fx-font-weight: bold;"><font><Font size="11.0" /></font><VBox.margin><Insets bottom="5.0" left="20.0" top="15.0" /></VBox.margin></Label>
+            
+            <Button mnemonicParsing="false" onAction="#openCustomer" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: transparent; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-text-fill: #b2b7c6; -fx-font-size: 13px; -fx-padding: 0 0 0 20;" text="👥   Quản lý Khách hàng">
+               <VBox.margin><Insets left="15.0" right="15.0" /></VBox.margin>
+            </Button>
+            
+            <Button mnemonicParsing="false" onAction="#openEmployee" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: transparent; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-text-fill: #b2b7c6; -fx-font-size: 13px; -fx-padding: 0 0 0 20;" text="👤   Quản lý Nhân viên">
+               <VBox.margin><Insets left="15.0" right="15.0" /></VBox.margin>
+            </Button>
+         </children>
+         <padding><Insets bottom="20.0" top="10.0" /></padding>
+      </VBox>
+   </left>
+   
+   <center>
+      <BorderPane style="-fx-background-color: #f8f9fa;">
+         <padding><Insets top="20.0" right="30.0" bottom="20.0" left="30.0" /></padding>
+         <top>
+            <HBox alignment="CENTER_LEFT" prefHeight="50.0" spacing="20" BorderPane.alignment="CENTER">
+               <children>
+                  <VBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="Workspace" textFill="#8898aa" style="-fx-font-size: 12px;" />
+                        <Label text="Hệ thống Quản trị" textFill="#32325d" style="-fx-font-weight: bold; -fx-font-size: 18px;" />
+                     </children>
+                  </VBox>
+                  <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS" spacing="15">
+                     <children>
+                        <TextField promptText="Tìm kiếm..." style="-fx-background-color: white; -fx-background-radius: 15; -fx-border-color: #dee2e6; -fx-border-radius: 15; -fx-padding: 5 15;" />
+                        <Label text="Xin chào, Admin" style="-fx-text-fill: #525f7f; -fx-font-weight: bold; -fx-font-size: 13px;" />
+                        <Button mnemonicParsing="false" onAction="#handleLogout" style="-fx-background-color: #f5365c; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 6 15;" text="Đăng xuất" />
+                     </children>
+                  </HBox>
+               </children>
+               <BorderPane.margin><Insets bottom="20.0" /></BorderPane.margin>
+            </HBox>
+         </top>
+
+         <center>
+            <StackPane fx:id="contentArea" BorderPane.alignment="CENTER">
+               <children>
+                  <VBox fx:id="dashboardContent" spacing="25">
+                     <children>
+                        <GridPane hgap="20" vgap="10">
+                           <columnConstraints>
+                              <ColumnConstraints percentWidth="25.0" />
+                              <ColumnConstraints percentWidth="25.0" />
+                              <ColumnConstraints percentWidth="25.0" />
+                              <ColumnConstraints percentWidth="25.0" />
+                           </columnConstraints>
+                           <children>
+                              <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);" GridPane.columnIndex="0">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" spacing="10">
+                                       <children>
+                                          <VBox HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="TỔNG KHO SÁCH" textFill="#8898aa" style="-fx-font-size: 11px; -fx-font-weight: bold;" />
+                                                <Label text="100 cuốn" textFill="#32325d" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 5 0 0 0;" />
+                                             </children>
+                                          </VBox>
+                                          <Label style="-fx-background-color: #febc3b; -fx-text-fill: white; -fx-background-radius: 50%; -fx-min-width: 40; -fx-min-height: 40; -fx-alignment: center; -fx-font-size: 16px;" text="📖" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                              <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);" GridPane.columnIndex="1">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" spacing="10">
+                                       <children>
+                                          <VBox HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="KHÁCH HÀNG" textFill="#8898aa" style="-fx-font-size: 11px; -fx-font-weight: bold;" />
+                                                <Label text="10 thành viên" textFill="#32325d" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 5 0 0 0;" />
+                                             </children>
+                                          </VBox>
+                                          <Label style="-fx-background-color: #2dce89; -fx-text-fill: white; -fx-background-radius: 50%; -fx-min-width: 40; -fx-min-height: 40; -fx-alignment: center; -fx-font-size: 16px;" text="👥" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                              <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);" GridPane.columnIndex="2">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" spacing="10">
+                                       <children>
+                                          <VBox HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="DOANH THU THÁNG" textFill="#8898aa" style="-fx-font-size: 11px; -fx-font-weight: bold;" />
+                                                <Label text="45.200.000 đ" textFill="#32325d" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 5 0 0 0;" />
+                                             </children>
+                                          </VBox>
+                                          <Label style="-fx-background-color: #11cdef; -fx-text-fill: white; -fx-background-radius: 50%; -fx-min-width: 40; -fx-min-height: 40; -fx-alignment: center; -fx-font-size: 16px;" text="💰" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                              <VBox style="-fx-background-color: linear-gradient(to right, #11cdef, #1171ef); -fx-background-radius: 12; -fx-padding: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);" GridPane.columnIndex="3">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" spacing="10">
+                                       <children>
+                                          <VBox HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="CỐ VẤN AI" textFill="white" style="-fx-font-size: 11px; -fx-font-weight: bold;" />
+                                                <Label text="Sẵn sàng" textFill="white" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 5 0 0 0;" />
+                                             </children>
+                                          </VBox>
+                                          <Label style="-fx-background-color: white; -fx-text-fill: #1171ef; -fx-background-radius: 50%; -fx-min-width: 40; -fx-min-height: 40; -fx-alignment: center; -fx-font-size: 16px;" text="🤖" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </GridPane>
+                        
+                        <VBox prefHeight="380.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 15, 0, 0, 5);" VBox.vgrow="ALWAYS">
+                           <children>
+                              <Label text="TỔNG QUAN HOẠT ĐỘNG KINH DOANH" textFill="#32325d" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+                           </children>
+                        </VBox>
+                        
+                        <HBox alignment="CENTER" prefHeight="20.0">
+                           <children>
+                              <Label text="© 2026 Creative Bookstore Manager" textFill="#ced4da" style="-fx-font-size: 11px;" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </StackPane>
+         </center>
+      </BorderPane>
+   </center>
+</BorderPane>

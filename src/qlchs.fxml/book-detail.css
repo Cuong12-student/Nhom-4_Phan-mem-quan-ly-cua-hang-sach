@@ -1,0 +1,440 @@
+.book-detail-root {
+    -fx-background-color:
+        radial-gradient(center 14% 8%, radius 90%, rgba(95, 76, 232, 0.18), transparent),
+        linear-gradient(to bottom right, #080d19, #0b1222 55%, #0b1020);
+    -fx-background-radius: 32;
+    -fx-border-color: rgba(150, 139, 255, 0.24);
+    -fx-border-width: 1;
+    -fx-border-radius: 32;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.68), 48, 0, 0, 16);
+    -fx-font-family: "Segoe UI";
+}
+
+.book-detail-logo {
+    -fx-min-width: 54;
+    -fx-min-height: 54;
+    -fx-alignment: center;
+    -fx-background-color: linear-gradient(to bottom right, #8976ff, #5748ed);
+    -fx-background-radius: 17;
+    -fx-border-color: rgba(255, 255, 255, 0.22);
+    -fx-border-radius: 17;
+    -fx-text-fill: white;
+    -fx-font-size: 19px;
+    -fx-font-weight: 900;
+    -fx-effect: dropshadow(three-pass-box, rgba(103, 82, 255, 0.43), 18, 0, 0, 6);
+}
+
+.book-detail-eyebrow {
+    -fx-text-fill: #9589ff;
+    -fx-font-size: 10px;
+    -fx-font-weight: 900;
+}
+
+.book-detail-nav-title {
+    -fx-text-fill: #f4f6ff;
+    -fx-font-size: 17px;
+    -fx-font-weight: 800;
+}
+
+.book-detail-rank {
+    -fx-padding: 9 14;
+    -fx-background-color: rgba(117, 99, 255, 0.13);
+    -fx-background-radius: 15;
+    -fx-border-color: rgba(151, 137, 255, 0.22);
+    -fx-border-radius: 15;
+    -fx-text-fill: #c8c1ff;
+    -fx-font-size: 11px;
+    -fx-font-weight: 900;
+}
+
+.book-detail-close {
+    -fx-min-width: 42;
+    -fx-min-height: 42;
+    -fx-background-color: rgba(255, 255, 255, 0.055);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(255, 255, 255, 0.09);
+    -fx-border-radius: 14;
+    -fx-text-fill: #aab3cc;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.book-detail-close:hover {
+    -fx-background-color: rgba(251, 113, 133, 0.16);
+    -fx-border-color: rgba(251, 113, 133, 0.30);
+    -fx-text-fill: #ff8da0;
+}
+
+.book-detail-heading {
+    -fx-text-fill: #f8f9ff;
+    -fx-font-size: 27px;
+    -fx-font-weight: 900;
+}
+
+.book-detail-subheading {
+    -fx-text-fill: #7f8aa7;
+    -fx-font-size: 12.5px;
+}
+
+.book-detail-panel {
+    -fx-background-color: rgba(17, 25, 44, 0.90);
+    -fx-background-radius: 24;
+    -fx-border-color: rgba(145, 135, 221, 0.15);
+    -fx-border-radius: 24;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.26), 18, 0, 0, 7);
+}
+
+.book-detail-info-panel {
+    -fx-background-color:
+        linear-gradient(to bottom, rgba(102, 83, 235, 0.10), transparent 42%),
+        rgba(17, 25, 44, 0.94);
+}
+
+.book-detail-book-name {
+    -fx-text-fill: #f8f9ff;
+    -fx-font-size: 25px;
+    -fx-font-weight: 900;
+}
+
+.book-detail-author {
+    -fx-text-fill: #9ba5bf;
+    -fx-font-size: 13.5px;
+}
+
+.book-detail-status {
+    -fx-padding: 6 10;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-font-size: 10px;
+    -fx-font-weight: 900;
+}
+
+.status-locked {
+    -fx-background-color: rgba(251, 191, 36, 0.10);
+    -fx-border-color: rgba(251, 191, 36, 0.20);
+    -fx-text-fill: #f7cf70;
+}
+
+.status-unlocked {
+    -fx-background-color: rgba(55, 217, 151, 0.10);
+    -fx-border-color: rgba(55, 217, 151, 0.20);
+    -fx-text-fill: #68e4af;
+}
+
+.book-detail-separator .line {
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-width: 1 0 0 0;
+}
+
+.book-detail-section-title,
+.book-detail-action-title {
+    -fx-text-fill: #eef1fb;
+    -fx-font-size: 17px;
+    -fx-font-weight: 900;
+}
+
+.book-detail-action-title {
+    -fx-font-size: 23px;
+}
+
+.book-detail-description {
+    -fx-text-fill: #8792ad;
+    -fx-font-size: 12px;
+    -fx-line-spacing: 2px;
+}
+
+.book-detail-price-chip {
+    -fx-padding: 9 11;
+    -fx-background-color: rgba(255, 255, 255, 0.035);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(255, 255, 255, 0.065);
+    -fx-border-radius: 14;
+}
+
+.book-detail-price-icon {
+    -fx-min-width: 26;
+    -fx-text-fill: #9a8dff;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.book-detail-price-title {
+    -fx-text-fill: #8c97b2;
+    -fx-font-size: 10.5px;
+}
+
+.book-detail-price-value {
+    -fx-text-fill: #f0f2fa;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 900;
+}
+
+.book-detail-safe-note {
+    -fx-text-fill: #6edeb1;
+    -fx-font-size: 10.5px;
+}
+
+.book-detail-stage {
+    -fx-background-color:
+        radial-gradient(center 50% 44%, radius 56%, rgba(101, 81, 232, 0.20), transparent),
+        rgba(13, 20, 35, 0.78);
+    -fx-background-radius: 26;
+    -fx-border-color: rgba(139, 125, 255, 0.18);
+    -fx-border-radius: 26;
+    -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.35), 18, 0, 0, 5);
+}
+
+.book-detail-stage-hint {
+    -fx-text-fill: #77829d;
+    -fx-font-size: 10.5px;
+}
+
+.book-detail-button {
+    -fx-padding: 11 15;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-font-size: 11px;
+    -fx-font-weight: 900;
+    -fx-cursor: hand;
+}
+
+.book-detail-button-primary {
+    -fx-background-color: linear-gradient(to right, #8875ff, #5b4cf0);
+    -fx-border-color: rgba(194, 184, 255, 0.26);
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(three-pass-box, rgba(98, 77, 244, 0.34), 14, 0, 0, 5);
+}
+
+.book-detail-button-primary:hover {
+    -fx-background-color: linear-gradient(to right, #9b8bff, #6c5afa);
+    -fx-translate-y: -1;
+}
+
+.book-detail-button-secondary {
+    -fx-background-color: rgba(255, 255, 255, 0.045);
+    -fx-border-color: rgba(255, 255, 255, 0.085);
+    -fx-text-fill: #c9d0e2;
+}
+
+.book-detail-button-secondary:hover {
+    -fx-background-color: rgba(138, 119, 255, 0.13);
+    -fx-border-color: rgba(152, 137, 255, 0.26);
+    -fx-text-fill: white;
+}
+
+.summary-toggle-button {
+    -fx-padding: 12 24;
+    -fx-font-size: 12px;
+}
+
+.book-summary-open {
+    -fx-padding: 4;
+}
+
+.book-summary-page {
+    -fx-padding: 22 18;
+    -fx-background-color: linear-gradient(to right, #f2eadc, #fffaf0);
+    -fx-border-color: rgba(109, 83, 54, 0.20);
+}
+
+.book-summary-left-page {
+    -fx-background-radius: 13 2 2 13;
+    -fx-border-radius: 13 2 2 13;
+    -fx-effect: innershadow(three-pass-box, rgba(82, 58, 35, 0.13), 12, 0, -4, 0);
+}
+
+.book-summary-right-page {
+    -fx-background-color: linear-gradient(to right, #e8ddc8, #fffaf0 16%);
+    -fx-background-radius: 2 13 13 2;
+    -fx-border-radius: 2 13 13 2;
+    -fx-effect: innershadow(three-pass-box, rgba(82, 58, 35, 0.13), 12, 0, 4, 0);
+}
+
+.book-summary-brand,
+.book-summary-chapter {
+    -fx-text-fill: #80634d;
+    -fx-font-size: 9px;
+    -fx-font-weight: 900;
+}
+
+.book-summary-title {
+    -fx-text-fill: #211b18;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.book-summary-author {
+    -fx-text-fill: #75695f;
+    -fx-font-size: 11.5px;
+}
+
+.book-summary-page-note,
+.book-summary-page-number {
+    -fx-text-fill: #95877a;
+    -fx-font-size: 9px;
+}
+
+.book-summary-text {
+    -fx-text-fill: #3c332d;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 11.4px;
+    -fx-line-spacing: 2px;
+}
+
+.book-summary-page-number {
+    -fx-alignment: center-right;
+}
+
+.book-detail-owned {
+    -fx-padding: 11 12;
+    -fx-background-color: rgba(61, 221, 157, 0.09);
+    -fx-background-radius: 13;
+    -fx-border-color: rgba(61, 221, 157, 0.17);
+    -fx-border-radius: 13;
+    -fx-text-fill: #72e3b6;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 800;
+}
+
+.book-detail-mini-title {
+    -fx-text-fill: #a7b0c8;
+    -fx-font-size: 10px;
+    -fx-font-weight: 900;
+}
+
+.book-detail-rent-option {
+    -fx-padding: 9 10;
+    -fx-background-color: rgba(255, 255, 255, 0.035);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(255, 255, 255, 0.07);
+    -fx-border-radius: 14;
+}
+
+.book-detail-rent-option:hover {
+    -fx-background-color: rgba(119, 99, 235, 0.085);
+    -fx-border-color: rgba(142, 126, 248, 0.20);
+}
+
+.book-detail-rent-title {
+    -fx-text-fill: #e7eaf4;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 800;
+}
+
+.book-detail-rent-price {
+    -fx-text-fill: #a89cff;
+    -fx-font-size: 11px;
+    -fx-font-weight: 900;
+}
+
+.book-detail-rent-button {
+    -fx-padding: 7 10;
+    -fx-font-size: 9.5px;
+}
+
+.book-detail-action-scroll,
+.book-detail-action-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.book-detail-action-scroll {
+    -fx-padding: 0 4 0 0;
+}
+
+.book-detail-action-scroll .scroll-bar:vertical {
+    -fx-pref-width: 6;
+    -fx-background-color: transparent;
+}
+
+.book-detail-action-scroll .scroll-bar:vertical .track {
+    -fx-background-color: rgba(255, 255, 255, 0.035);
+    -fx-background-radius: 4;
+}
+
+.book-detail-action-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: rgba(139, 124, 246, 0.48);
+    -fx-background-radius: 4;
+}
+
+.book-detail-action-scroll .scroll-bar .increment-button,
+.book-detail-action-scroll .scroll-bar .decrement-button {
+    -fx-pref-height: 0;
+    -fx-opacity: 0;
+}
+
+/* Giai đoạn 9: popup chi tiết đồng bộ chế độ sáng */
+.book-detail-root.light-mode {
+    -fx-background-color:
+        radial-gradient(center 14% 8%, radius 90%,
+            rgba(109, 93, 252, 0.10), transparent),
+        linear-gradient(to bottom right, #f7f8fc, #edf1f7 58%, #f4f6fb);
+    -fx-border-color: #d9deea;
+    -fx-effect: dropshadow(three-pass-box,
+        rgba(40, 50, 78, 0.26), 42, 0, 0, 14);
+}
+
+.book-detail-root.light-mode .book-detail-nav-title,
+.book-detail-root.light-mode .book-detail-heading,
+.book-detail-root.light-mode .book-detail-book-name,
+.book-detail-root.light-mode .book-detail-section-title,
+.book-detail-root.light-mode .book-detail-action-title,
+.book-detail-root.light-mode .book-detail-price-value,
+.book-detail-root.light-mode .book-detail-rent-title {
+    -fx-text-fill: #242b40;
+}
+
+.book-detail-root.light-mode .book-detail-subheading,
+.book-detail-root.light-mode .book-detail-author,
+.book-detail-root.light-mode .book-detail-description,
+.book-detail-root.light-mode .book-detail-stage-hint,
+.book-detail-root.light-mode .book-detail-price-title {
+    -fx-text-fill: #727d95;
+}
+
+.book-detail-root.light-mode .book-detail-panel {
+    -fx-background-color: rgba(255, 255, 255, 0.94);
+    -fx-border-color: #dde2ec;
+    -fx-effect: dropshadow(three-pass-box,
+        rgba(40, 50, 78, 0.11), 18, 0, 0, 7);
+}
+
+.book-detail-root.light-mode .book-detail-info-panel {
+    -fx-background-color:
+        linear-gradient(to bottom,
+            rgba(109, 93, 252, 0.08), transparent 42%),
+        rgba(255, 255, 255, 0.96);
+}
+
+.book-detail-root.light-mode .book-detail-stage {
+    -fx-background-color:
+        radial-gradient(center 50% 44%, radius 56%,
+            rgba(109, 93, 252, 0.14), transparent),
+        #e9edf4;
+    -fx-border-color: #d9deea;
+}
+
+.book-detail-root.light-mode .book-detail-rank,
+.book-detail-root.light-mode .book-detail-price-chip,
+.book-detail-root.light-mode .book-detail-rent-option,
+.book-detail-root.light-mode .book-detail-button-secondary {
+    -fx-background-color: #f0f2f7;
+    -fx-border-color: #dce1eb;
+}
+
+.book-detail-root.light-mode .book-detail-rank,
+.book-detail-root.light-mode .book-detail-button-secondary {
+    -fx-text-fill: #5b52ca;
+}
+
+.book-detail-root.light-mode .book-detail-close {
+    -fx-background-color: #eef1f6;
+    -fx-border-color: #dce1eb;
+    -fx-text-fill: #67728a;
+}
+
+.book-detail-root.light-mode .book-detail-action-scroll,
+.book-detail-root.light-mode .book-detail-action-scroll > .viewport {
+    -fx-background-color: transparent;
+}

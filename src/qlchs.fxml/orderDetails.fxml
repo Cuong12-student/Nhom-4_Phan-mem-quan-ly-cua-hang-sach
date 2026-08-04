@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #f0f2f5;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="qlchs.controller.OrderDetailsController">
+   
+   <!-- Header với gradient tím đặc trưng cho Chi tiết HĐ -->
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="80.0" style="-fx-background-color: linear-gradient(to right, #2c3e50, #9b59b6); -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);">
+         <children>
+            <Label text="📋 CHI TIẾT HÓA ĐƠN" style="-fx-font-weight: bold;" textFill="white">
+               <font>
+                  <Font name="Arial Bold" size="24.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#backToMain" style="-fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 15; -fx-text-fill: white; -fx-cursor: hand; -fx-padding: 8 20;" text="← Quay lại">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Button>
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets left="30.0" right="30.0" />
+         </padding>
+      </HBox>
+   </top>
+   
+   <!-- Center -->
+   <center>
+      <VBox prefHeight="620.0" prefWidth="1000.0" spacing="20">
+         <children>
+            <!-- Form nhập liệu -->
+            <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 5);">
+               <children>
+                  <Label text="THÔNG TIN CHI TIẾT" style="-fx-font-weight: bold;" textFill="#9b59b6">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
+                  
+                  <HBox spacing="20">
+                     <children>
+                        <VBox prefWidth="300.0" spacing="8">
+                           <children>
+                              <Label text="Mã chi tiết:" textFill="#34495e" />
+                              <TextField fx:id="txtMaCTHD" promptText="Nhập mã CT" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-border-color: #e0e0e0; -fx-border-radius: 8; -fx-padding: 10;">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </TextField>
+                           </children>
+                        </VBox>
+                        <VBox prefWidth="300.0" spacing="8">
+                           <children>
+                              <Label text="Mã hóa đơn:" textFill="#34495e" />
+                              <ComboBox fx:id="cbOrder" prefHeight="40.0" promptText="Chọn mã HĐ" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-border-color: #e0e0e0; -fx-border-radius: 8;">
+                                 <padding>
+                                    <Insets left="10.0" right="10.0" />
+                                 </padding>
+                              </ComboBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  
+                  <HBox spacing="20">
+                     <children>
+                        <VBox prefWidth="300.0" spacing="8">
+                           <children>
+                              <Label text="Mã sách:" textFill="#34495e" />
+                              <ComboBox fx:id="cbBook" prefHeight="40.0" promptText="Chọn mã sách" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-border-color: #e0e0e0; -fx-border-radius: 8;">
+                                 <padding>
+                                    <Insets left="10.0" right="10.0" />
+                                 </padding>
+                              </ComboBox>
+                           </children>
+                        </VBox>
+                        <VBox prefWidth="300.0" spacing="8">
+                           <children>
+                              <Label text="Số lượng:" textFill="#34495e" />
+                              <TextField fx:id="txtSL" promptText="Nhập số lượng" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-border-color: #e0e0e0; -fx-border-radius: 8; -fx-padding: 10;">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </TextField>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  
+                  <HBox spacing="20">
+                     <children>
+                        <VBox prefWidth="300.0" spacing="8">
+                           <children>
+                              <Label text="Đơn giá:" textFill="#34495e" />
+                              <Label fx:id="lblprice" alignment="CENTER" prefHeight="40.0" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-border-color: #e0e0e0; -fx-border-radius: 8; -fx-padding: 10;" text="0">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox prefWidth="300.0" spacing="8">
+                           <children>
+                              <Label text="Thành tiền:" textFill="#34495e" />
+                              <Label fx:id="lbltotal" alignment="CENTER" prefHeight="40.0" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-border-color: #e0e0e0; -fx-border-radius: 8; -fx-padding: 10;" text="0">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+            </VBox>
+            
+            <!-- Các nút chức năng -->
+            <HBox alignment="CENTER" spacing="15">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleThem" prefWidth="100.0" style="-fx-background-color: #2ecc71; -fx-background-radius: 8; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold;" text="Thêm">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Button>
+                  <Button mnemonicParsing="false" onAction="#handleXoa" prefWidth="100.0" style="-fx-background-color: #e74c3c; -fx-background-radius: 8; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold;" text="Xóa">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Button>
+                  <Button mnemonicParsing="false" onAction="#handleSua" prefWidth="100.0" style="-fx-background-color: #f39c12; -fx-background-radius: 8; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold;" text="Sửa">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Button>
+                  <Button mnemonicParsing="false" onAction="#handleClear" prefWidth="100.0" style="-fx-background-color: #95a5a6; -fx-background-radius: 8; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold;" text="Làm mới">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Button>
+                  <TextField fx:id="SearchT" promptText="Nhập mã chi tiết..." prefWidth="200.0" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-border-color: #e0e0e0; -fx-border-radius: 8; -fx-padding: 10;">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </TextField>
+                  <Button mnemonicParsing="false" onAction="#handleTK" style="-fx-background-color: #3498db; -fx-background-radius: 8; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold;" text="Tìm">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Button>
+               </children>
+            </HBox>
+            
+            <!-- Bảng danh sách -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 5);">
+               <children>
+                  <Label text="DANH SÁCH CHI TIẾT" style="-fx-font-weight: bold;" textFill="#9b59b6">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  
+                  <TableView fx:id="KHTable" prefHeight="250.0" style="-fx-background-color: transparent;">
+                     <columns>
+                        <TableColumn fx:id="colMaCTHD" prefWidth="80.0" text="Mã CT" />
+                        <TableColumn fx:id="colMaHD" prefWidth="100.0" text="Mã HĐ" />
+                        <TableColumn fx:id="colMaSach" prefWidth="100.0" text="Mã sách" />
+                        <TableColumn fx:id="colSL" prefWidth="80.0" text="SL" />
+                        <TableColumn fx:id="colprice" prefWidth="150.0" text="Đơn giá" />
+                        <TableColumn fx:id="coltotal" prefWidth="150.0" text="Thành tiền" />
+                     </columns>
+                  </TableView>
+                  
+                  <!-- Thống kê -->
+                  <HBox alignment="CENTER_RIGHT" spacing="30">
+                     <children>
+                        <HBox alignment="CENTER" spacing="10">
+                           <children>
+                              <Label text="Tổng số lượng:" style="-fx-font-weight: bold;" textFill="#34495e">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="lblTongSoLuong" text="0" style="-fx-font-weight: bold; -fx-text-fill: #3498db;">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER" spacing="10">
+                           <children>
+                              <Label text="Tổng doanh thu:" style="-fx-font-weight: bold;" textFill="#34495e">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="lblTongDoanhThu" text="0" style="-fx-font-weight: bold; -fx-text-fill: #e74c3c;">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+               </children>
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+            </VBox>
+         </children>
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+      </VBox>
+   </center>
+</BorderPane>

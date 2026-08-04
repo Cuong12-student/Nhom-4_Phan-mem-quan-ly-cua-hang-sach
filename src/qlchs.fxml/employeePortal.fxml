@@ -1,0 +1,654 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane fx:id="appRoot"
+           xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="qlchs.controller.EmployeePortalController"
+           styleClass="employee-portal-root,dark-mode"
+           stylesheets="@employee-portal.css"
+           prefWidth="1540" prefHeight="900">
+
+    <HBox styleClass="portal-shell">
+
+        <!-- THANH ĐIỀU HƯỚNG NHÂN VIÊN -->
+        <VBox fx:id="sidebar"
+              prefWidth="232" minWidth="232" maxWidth="232"
+              spacing="14" styleClass="portal-sidebar">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <StackPane styleClass="brand-mark" minWidth="48" minHeight="48">
+                    <Label text="CB" styleClass="brand-mark-text" />
+                </StackPane>
+                <VBox fx:id="sidebarBrandIdentity" spacing="2">
+                    <Label text="CREATIVE BOOK" styleClass="brand-name" />
+                    <Label text="STAFF PORTAL" styleClass="brand-caption" />
+                </VBox>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="staff-card">
+                <StackPane fx:id="avatarPane" prefWidth="68" prefHeight="68" minWidth="68" minHeight="68" />
+                <VBox fx:id="sidebarIdentity" spacing="4" HBox.hgrow="ALWAYS">
+                    <Label fx:id="lblStaffName" text="Nhân viên" styleClass="staff-name" wrapText="true" />
+                    <Label fx:id="lblStaffRole" text="NHÂN VIÊN • STAFF" styleClass="staff-role" wrapText="true" />
+                </VBox>
+            </HBox>
+
+            <Label text="ĐIỀU HƯỚNG" styleClass="sidebar-section-label" />
+            <VBox spacing="6" VBox.vgrow="ALWAYS">
+                <Button fx:id="btnNavDashboard" text="⌂   Tổng quan" onAction="#showDashboard"
+                        maxWidth="Infinity" alignment="CENTER_LEFT" styleClass="nav-button" />
+                <Button fx:id="btnNavAttendance" text="◷   Chấm công" onAction="#showAttendance"
+                        maxWidth="Infinity" alignment="CENTER_LEFT" styleClass="nav-button" />
+                <Button fx:id="btnNavSales" text="▣   POS tại quầy" onAction="#showSales"
+                        maxWidth="Infinity" alignment="CENTER_LEFT" styleClass="nav-button" />
+                <Button fx:id="btnNavPosOrders" text="▦   Đơn POS &amp; Đối soát" onAction="#showPosOrders"
+                        maxWidth="Infinity" alignment="CENTER_LEFT" styleClass="nav-button" />
+                <Button fx:id="btnNavSupport" text="◌   Hỗ trợ khách" onAction="#showSupport"
+                        maxWidth="Infinity" alignment="CENTER_LEFT" styleClass="nav-button" />
+                <Button fx:id="btnNavTasks" text="✓   Công việc" onAction="#showTasks"
+                        maxWidth="Infinity" alignment="CENTER_LEFT" styleClass="nav-button" />
+                <Button fx:id="btnNavStock" text="▤   Kho sách" onAction="#showStock"
+                        maxWidth="Infinity" alignment="CENTER_LEFT" styleClass="nav-button" />
+            </VBox>
+
+            <VBox spacing="8">
+                <Button fx:id="btnRefresh" text="↻  Làm mới dữ liệu" onAction="#handleRefreshAll"
+                        maxWidth="Infinity" styleClass="sidebar-action-button" />
+                <Button fx:id="btnLogout" text="↪  Đăng xuất" onAction="#handleLogout"
+                        maxWidth="Infinity" styleClass="logout-button" />
+            </VBox>
+        </VBox>
+
+        <!-- KHU VỰC LÀM VIỆC -->
+        <VBox styleClass="portal-main" HBox.hgrow="ALWAYS">
+            <HBox fx:id="topBar" alignment="CENTER_LEFT" spacing="14" styleClass="portal-topbar">
+                <Button fx:id="btnSidebarToggle" text="☰" onAction="#toggleSidebar"
+                        styleClass="icon-button" minWidth="44" minHeight="44" />
+                <VBox spacing="2">
+                    <Label fx:id="lblPageKicker" text="TRUNG TÂM VẬN HÀNH" styleClass="page-kicker" />
+                    <Label fx:id="lblPageTitle" text="Tổng quan ca làm" styleClass="page-title" />
+                    <Label fx:id="lblPageSubtitle"
+                           text="Theo dõi tình hình cửa hàng và xử lý nhanh những việc cần ưu tiên."
+                           styleClass="page-subtitle" />
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblPortalClock" text="00:00:00 • 00/00/0000" styleClass="clock-pill" />
+                <StackPane styleClass="notification-pill">
+                    <HBox alignment="CENTER" spacing="7">
+                        <Label text="◌" styleClass="notification-icon" />
+                        <Label fx:id="lblNotificationCount" text="0" styleClass="notification-count" />
+                    </HBox>
+                </StackPane>
+                <Button fx:id="btnThemeToggle" text="☀" onAction="#toggleTheme"
+                        styleClass="icon-button" minWidth="44" minHeight="44" />
+                <Label fx:id="lblStatus" text="●  Sẵn sàng" styleClass="ready-pill" />
+            </HBox>
+
+            <StackPane fx:id="mainViewStack" styleClass="view-stack" VBox.vgrow="ALWAYS">
+
+                <!-- NV1: DASHBOARD ĐIỀU HÀNH -->
+                <VBox fx:id="dashboardView">
+                    <ScrollPane fx:id="scrollDashboard" fitToWidth="true"
+                                hbarPolicy="NEVER" vbarPolicy="NEVER"
+                                styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                        <VBox spacing="20" styleClass="page-content">
+                            <HBox alignment="CENTER_LEFT">
+                                <VBox spacing="5">
+                                    <Label text="Tình hình hôm nay" styleClass="section-title" />
+                                    <Label text="Chỉ hiển thị những thông tin cần thiết cho công việc của Nhân viên trong ca."
+                                           styleClass="section-copy" />
+                                </VBox>
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label text="DỮ LIỆU THỜI GIAN THỰC" styleClass="live-chip" />
+                            </HBox>
+
+                            <GridPane hgap="14" vgap="14">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS" />
+                                    <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS" />
+                                    <ColumnConstraints percentWidth="33.34" hgrow="ALWAYS" />
+                                </columnConstraints>
+                                <children>
+                                    <VBox spacing="8" styleClass="kpi-card,kpi-amber" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                        <Label text="TICKET ĐANG MỞ" styleClass="kpi-label" />
+                                        <Label fx:id="lblOpenSupport" text="0" styleClass="kpi-value" />
+                                        <Label text="Ticket chưa có người nhận hoặc đang do anh xử lý" styleClass="kpi-footnote" />
+                                    </VBox>
+                                    <VBox spacing="8" styleClass="kpi-card,kpi-violet" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                        <Label text="CÔNG VIỆC TRONG CA" styleClass="kpi-label" />
+                                        <Label fx:id="lblOpenTasks" text="0" styleClass="kpi-value" />
+                                        <Label text="Nhiệm vụ Manager giao cho tài khoản hiện tại" styleClass="kpi-footnote" />
+                                    </VBox>
+                                    <VBox spacing="8" styleClass="kpi-card,kpi-red" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                        <Label text="CẢNH BÁO KHO / LINK" styleClass="kpi-label" />
+                                        <Label fx:id="lblLowStock" text="0" styleClass="kpi-value" />
+                                        <Label text="Quầy/Web dưới 10 hoặc liên kết cần kiểm tra" styleClass="kpi-footnote" />
+                                    </VBox>
+                                </children>
+                            </GridPane>
+
+                            <VBox spacing="13" styleClass="panel-card">
+                                <HBox alignment="CENTER_LEFT">
+                                    <VBox spacing="4">
+                                        <Label text="Cần xử lý ngay" styleClass="section-title-small" />
+                                        <Label text="Ba lối tắt ưu tiên trong ca làm hiện tại." styleClass="section-copy" />
+                                    </VBox>
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label text="ƯU TIÊN" styleClass="warning-chip" />
+                                </HBox>
+                                <HBox spacing="12">
+                                    <Button onAction="#showSupport" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                            styleClass="urgent-card,urgent-support" alignment="CENTER_LEFT">
+                                        <graphic>
+                                            <VBox spacing="5">
+                                                <Label text="◌  Hỗ trợ khách hàng" styleClass="urgent-title" />
+                                                <Label fx:id="lblUrgentSupport" text="0 ticket đang chờ" styleClass="urgent-copy" />
+                                            </VBox>
+                                        </graphic>
+                                    </Button>
+                                    <Button onAction="#showTasks" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                            styleClass="urgent-card,urgent-task" alignment="CENTER_LEFT">
+                                        <graphic>
+                                            <VBox spacing="5">
+                                                <Label text="✓  Công việc trong ca" styleClass="urgent-title" />
+                                                <Label fx:id="lblUrgentTasks" text="0 nhiệm vụ trong ca" styleClass="urgent-copy" />
+                                            </VBox>
+                                        </graphic>
+                                    </Button>
+                                    <Button onAction="#showStock" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                            styleClass="urgent-card,urgent-stock" alignment="CENTER_LEFT">
+                                        <graphic>
+                                            <VBox spacing="5">
+                                                <Label text="▤  Kho sách &amp; link đọc" styleClass="urgent-title" />
+                                                <Label fx:id="lblUrgentStock" text="0 mục cần kiểm tra" styleClass="urgent-copy" />
+                                            </VBox>
+                                        </graphic>
+                                    </Button>
+                                </HBox>
+                            </VBox>
+
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+
+                <!-- CHẤM CÔNG NHÂN VIÊN: GIỜ MÁY CHỦ, KHÔNG CHO SỬA TRỰC TIẾP -->
+                <VBox fx:id="attendanceView" visible="false" managed="false">
+                    <ScrollPane fx:id="scrollAttendance" fitToWidth="true"
+                                hbarPolicy="NEVER" vbarPolicy="NEVER"
+                                styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                        <VBox spacing="18" styleClass="page-content">
+                            <HBox alignment="CENTER_LEFT" spacing="18"
+                                  styleClass="attendance-hero">
+                                <VBox spacing="7" HBox.hgrow="ALWAYS">
+                                    <Label text="GIỜ VIỆT NAM TỪ MÁY CHỦ"
+                                           styleClass="attendance-kicker" />
+                                    <Label fx:id="lblAttendanceServerClock"
+                                           text="00:00:00"
+                                           styleClass="attendance-server-clock" />
+                                    <Label text="Thời gian máy cá nhân không được dùng để ghi nhận công."
+                                           wrapText="true"
+                                           styleClass="attendance-security-copy" />
+                                </VBox>
+                                <VBox spacing="8" prefWidth="310">
+                                    <Label fx:id="lblAttendanceState"
+                                           text="CHƯA BẮT ĐẦU CA"
+                                           styleClass="attendance-state-chip" />
+                                    <Label fx:id="lblAttendancePolicy"
+                                           text="Đang tải chính sách chấm công..."
+                                           wrapText="true"
+                                           styleClass="attendance-security-copy" />
+                                </VBox>
+                                <VBox spacing="9" prefWidth="245">
+                                    <Button fx:id="btnAttendanceClockIn"
+                                            text="▶  Bắt đầu ca"
+                                            onAction="#handleAttendanceClockIn"
+                                            maxWidth="Infinity"
+                                            styleClass="attendance-clockin-button" />
+                                    <Button fx:id="btnAttendanceClockOut"
+                                            text="■  Kết thúc ca"
+                                            onAction="#handleAttendanceClockOut"
+                                            maxWidth="Infinity"
+                                            styleClass="attendance-clockout-button" />
+                                    <Button text="↻  Làm mới trạng thái"
+                                            onAction="#handleRefreshAttendance"
+                                            maxWidth="Infinity"
+                                            styleClass="secondary-button" />
+                                </VBox>
+                            </HBox>
+
+                            <VBox spacing="13" styleClass="panel-card">
+                                <HBox alignment="CENTER_LEFT">
+                                    <VBox spacing="4">
+                                        <Label text="Ca làm hôm nay"
+                                               styleClass="section-title-small" />
+                                        <Label text="Manager có thể phân ca và thay đổi chính sách ở giai đoạn quản lý."
+                                               styleClass="section-copy" />
+                                    </VBox>
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label text="KHÔNG THỂ SỬA GIỜ"
+                                           styleClass="privacy-chip" />
+                                </HBox>
+                                <HBox spacing="12">
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS"
+                                          styleClass="attendance-info-card">
+                                        <Label text="CA ĐƯỢC PHÂN"
+                                               styleClass="kpi-label" />
+                                        <Label fx:id="lblAttendanceShiftName"
+                                               text="Ca linh hoạt"
+                                               styleClass="attendance-info-value" />
+                                        <Label fx:id="lblAttendanceShiftTime"
+                                               text="Chưa có lịch Manager phân"
+                                               wrapText="true"
+                                               styleClass="section-copy" />
+                                    </VBox>
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS"
+                                          styleClass="attendance-info-card">
+                                        <Label text="GIỜ VÀO"
+                                               styleClass="kpi-label" />
+                                        <Label fx:id="lblAttendanceCheckIn"
+                                               text="—"
+                                               styleClass="attendance-info-value" />
+                                        <Label text="Ghi từ máy chủ"
+                                               styleClass="section-copy" />
+                                    </VBox>
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS"
+                                          styleClass="attendance-info-card">
+                                        <Label text="GIỜ RA"
+                                               styleClass="kpi-label" />
+                                        <Label fx:id="lblAttendanceCheckOut"
+                                               text="—"
+                                               styleClass="attendance-info-value" />
+                                        <Label text="Không nhập thủ công"
+                                               styleClass="section-copy" />
+                                    </VBox>
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS"
+                                          styleClass="attendance-info-card">
+                                        <Label text="THỜI GIAN LÀM"
+                                               styleClass="kpi-label" />
+                                        <Label fx:id="lblAttendanceWorkTime"
+                                               text="0 phút"
+                                               styleClass="attendance-info-value" />
+                                        <Label text="Tự tính sau khi kết thúc ca"
+                                               styleClass="section-copy" />
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+
+                            <VBox spacing="12" styleClass="panel-card">
+                                <HBox alignment="CENTER_LEFT">
+                                    <VBox spacing="3">
+                                        <Label text="Lịch 7 ngày của tôi"
+                                               styleClass="section-title-small" />
+                                        <Label text="Chỉ xem lịch của tài khoản đang đăng nhập."
+                                               styleClass="section-copy" />
+                                    </VBox>
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label text="MANAGER PHÂN CA"
+                                           styleClass="live-chip" />
+                                </HBox>
+                                <HBox fx:id="attendanceWeekContainer"
+                                      spacing="9" />
+                            </VBox>
+
+                            <HBox spacing="14">
+                                <VBox spacing="12" styleClass="panel-card"
+                                      HBox.hgrow="ALWAYS">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <VBox spacing="3">
+                                            <Label text="Lịch sử chấm công cá nhân"
+                                                   styleClass="section-title-small" />
+                                            <Label text="Không hiển thị công của Nhân viên khác."
+                                                   styleClass="section-copy" />
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Label text="30 BẢN GHI GẦN NHẤT"
+                                               styleClass="source-chip" />
+                                    </HBox>
+                                    <VBox fx:id="attendanceHistoryList"
+                                          spacing="9" />
+                                </VBox>
+
+                                <VBox prefWidth="390" minWidth="350"
+                                      spacing="12" styleClass="panel-card">
+                                    <VBox spacing="3">
+                                        <Label text="Yêu cầu chỉnh công"
+                                               styleClass="section-title-small" />
+                                        <Label text="Nhân viên chỉ gửi đề nghị; Manager là người duyệt hoặc từ chối."
+                                               wrapText="true"
+                                               styleClass="section-copy" />
+                                    </VBox>
+                                    <VBox fx:id="attendanceRequestList"
+                                          spacing="9" />
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+
+                <!-- NV2: POS TẠI QUẦY -->
+                <HBox fx:id="salesView" spacing="16" visible="false" managed="false">
+                    <VBox spacing="14" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="search-panel">
+                            <Label text="⌕" styleClass="search-icon" />
+                            <TextField fx:id="txtBookSearch" promptText="Tìm theo tên sách hoặc tác giả..."
+                                       HBox.hgrow="ALWAYS" styleClass="clean-text-field" />
+                            <Button text="Tìm sách" onAction="#handleSearchBook" styleClass="primary-button" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Danh mục tại quầy" styleClass="section-title-small" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblSalesResult" text="Đang tải danh sách sách..." styleClass="section-copy" />
+                        </HBox>
+                        <ScrollPane fx:id="scrollSales" fitToWidth="true"
+                                    hbarPolicy="NEVER" vbarPolicy="NEVER"
+                                    styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                            <FlowPane fx:id="salesBookContainer" hgap="14" vgap="14" styleClass="book-grid">
+                                <padding><Insets top="2" right="12" bottom="22" left="2" /></padding>
+                            </FlowPane>
+                        </ScrollPane>
+                    </VBox>
+
+                    <VBox prefWidth="390" minWidth="350" maxWidth="420"
+                          spacing="13" styleClass="checkout-panel">
+                        <HBox alignment="CENTER_LEFT">
+                            <VBox spacing="3">
+                                <Label text="Hóa đơn tại quầy" styleClass="section-title-small" />
+                                <Label text="Nguồn đơn được khóa là STORE" styleClass="section-copy" />
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label text="STORE" styleClass="store-badge" />
+                        </HBox>
+                        <VBox spacing="6">
+                            <Label text="Khách hàng" styleClass="field-label" />
+                            <ComboBox fx:id="cbCustomer" maxWidth="Infinity"
+                                      promptText="Chọn khách hoặc khách lẻ" />
+                        </VBox>
+                        <VBox spacing="6">
+                            <Label text="Phương thức thanh toán" styleClass="field-label" />
+                            <ComboBox fx:id="cbPaymentMethod" maxWidth="Infinity"
+                                      promptText="Chọn phương thức thanh toán" />
+                        </VBox>
+                        <VBox spacing="6">
+                            <Label fx:id="lblPaymentReference" text="Xác nhận nhận tiền" styleClass="field-label" />
+                            <TextField fx:id="txtPaymentReference"
+                                       promptText="Mã máy POS / mã chuyển khoản (nếu có)"
+                                       styleClass="clean-text-field" />
+                            <CheckBox fx:id="chkPaymentReceived"
+                                      text="Tôi đã trực tiếp xác nhận khoản thanh toán"
+                                      wrapText="true" styleClass="payment-confirm-check" />
+                            <Label fx:id="lblPaymentGuidance"
+                                   text="Tiền mặt phải được xác nhận đã nhận trước khi phát hành hóa đơn."
+                                   wrapText="true" styleClass="payment-guidance" />
+                        </VBox>
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Giỏ hàng" styleClass="field-label" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblCartItemCount" text="0 sản phẩm" styleClass="cart-count" />
+                        </HBox>
+                        <ScrollPane fx:id="scrollCart" fitToWidth="true"
+                                    hbarPolicy="NEVER" vbarPolicy="NEVER"
+                                    styleClass="cart-scroll" VBox.vgrow="ALWAYS">
+                            <VBox fx:id="cartList" spacing="9" />
+                        </ScrollPane>
+                        <VBox spacing="6">
+                            <Label text="Ghi chú hóa đơn" styleClass="field-label" />
+                            <TextArea fx:id="txtStoreOrderNote"
+                                      promptText="Ví dụ: Khách nhận sách tại quầy, đã kiểm tra sản phẩm..."
+                                      wrapText="true" prefRowCount="2" styleClass="order-note" />
+                        </VBox>
+                        <HBox alignment="CENTER_LEFT" styleClass="total-row">
+                            <Label text="Tổng thanh toán" styleClass="total-label" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblCartTotal" text="0 VNĐ" styleClass="total-value" />
+                        </HBox>
+                        <Button text="Xác nhận &amp; tạo hóa đơn STORE" onAction="#handleCreateStoreOrder"
+                                maxWidth="Infinity" styleClass="checkout-button" />
+                        <Button text="Xóa toàn bộ giỏ hàng" onAction="#handleClearCart"
+                                maxWidth="Infinity" styleClass="secondary-button" />
+                    </VBox>
+                </HBox>
+
+                <!-- ĐƠN POS & ĐỐI SOÁT: TÁCH KHỎI DASHBOARD, KHÔNG HIỆN DOANH THU -->
+                <VBox fx:id="posOrdersView" spacing="14" visible="false" managed="false">
+                    <VBox spacing="12" styleClass="panel-card">
+                        <HBox alignment="CENTER_LEFT">
+                            <VBox spacing="3">
+                                <Label text="Đơn POS &amp; Đối soát thanh toán" styleClass="section-title-small" />
+                                <Label text="Danh sách chỉ phục vụ xác minh thanh toán; giá trị được che cho tới khi nhận xử lý."
+                                       wrapText="true" styleClass="section-copy" />
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label text="KHÔNG TỔNG HỢP DOANH THU" styleClass="privacy-chip" />
+                        </HBox>
+                        <HBox spacing="9" alignment="CENTER_LEFT">
+                            <TextField fx:id="txtPosOrderSearch"
+                                       promptText="Mã đơn, khách hàng, mã tham chiếu..."
+                                       HBox.hgrow="ALWAYS" styleClass="clean-text-field" />
+                            <DatePicker fx:id="dpPosFrom" promptText="Từ ngày" />
+                            <DatePicker fx:id="dpPosTo" promptText="Đến ngày" />
+                            <ComboBox fx:id="cbPosPaymentFilter" prefWidth="150"
+                                      promptText="Phương thức" />
+                            <ComboBox fx:id="cbPosStatusFilter" prefWidth="160"
+                                      promptText="Trạng thái" />
+                            <ComboBox fx:id="cbPosGroupMode" prefWidth="130"
+                                      promptText="Nhóm theo" />
+                            <Button text="Lọc" onAction="#handleFilterPosOrders"
+                                    styleClass="primary-button" />
+                        </HBox>
+                    </VBox>
+
+                    <HBox spacing="14" VBox.vgrow="ALWAYS">
+                        <VBox spacing="10" styleClass="panel-card" HBox.hgrow="ALWAYS">
+                            <HBox alignment="CENTER_LEFT">
+                                <Label text="Hóa đơn được phép xem" styleClass="section-title-small" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label text="Danh sách luôn che số tiền" styleClass="section-copy" />
+                            </HBox>
+                            <ScrollPane fx:id="scrollPosOrders" fitToWidth="true"
+                                        hbarPolicy="NEVER" vbarPolicy="NEVER"
+                                        styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                                <VBox fx:id="posOrderList" spacing="10">
+                                    <padding><Insets bottom="18" /></padding>
+                                </VBox>
+                            </ScrollPane>
+                        </VBox>
+
+                        <VBox prefWidth="420" minWidth="390" maxWidth="450"
+                              spacing="12" styleClass="panel-card">
+                            <HBox alignment="CENTER_LEFT">
+                                <VBox spacing="3">
+                                    <Label fx:id="lblPosOrderTitle" text="Chưa chọn hóa đơn" styleClass="section-title-small" />
+                                    <Label fx:id="lblPosOrderMeta" text="Chọn một đơn ở danh sách bên trái." wrapText="true" styleClass="section-copy" />
+                                </VBox>
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label fx:id="lblPosOrderStatus" text="—" styleClass="status-chip" />
+                            </HBox>
+                            <VBox spacing="7" styleClass="reconciliation-detail">
+                                <Label text="GIÁ TRỊ THANH TOÁN" styleClass="field-label" />
+                                <Label fx:id="lblPosOrderAmount" text="•••• VNĐ" styleClass="masked-amount" />
+                                <Label fx:id="lblPosOrderPayment" text="Phương thức: —" wrapText="true" styleClass="section-copy" />
+                                <Label fx:id="lblPosOrderReference" text="Mã tham chiếu: —" wrapText="true" styleClass="section-copy" />
+                                <Label fx:id="lblPosOrderReservation" text="Tồn kho: —" wrapText="true" styleClass="section-copy" />
+                            </VBox>
+                            <TextField fx:id="txtPosReconciliationReference"
+                                       promptText="Nhập mã tham chiếu / mã máy POS"
+                                       styleClass="clean-text-field" />
+                            <TextArea fx:id="txtPosReconciliationNote"
+                                      promptText="Ghi chú xác minh, lý do tiền chưa vào..."
+                                      wrapText="true" prefRowCount="4" />
+                            <Button text="Nhận xử lý đối soát" onAction="#handleClaimPosReconciliation"
+                                    maxWidth="Infinity" styleClass="warning-button" />
+                            <Button text="Xác nhận đã nhận tiền" onAction="#handleConfirmPosPayment"
+                                    maxWidth="Infinity" styleClass="success-button" />
+                            <Button text="Đánh dấu chưa nhận / cần đối soát" onAction="#handleFlagPosReconciliation"
+                                    maxWidth="Infinity" styleClass="warning-button" />
+                            <Button text="Hủy đơn chờ &amp; hoàn tồn kho" onAction="#handleCancelPendingPosOrder"
+                                    maxWidth="Infinity" styleClass="secondary-button" />
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- CÁC MÀN SAU GIỮ NGUYÊN NGHIỆP VỤ, DÙNG CHUNG DESIGN SYSTEM -->
+                <HBox fx:id="supportView" spacing="14" visible="false" managed="false">
+                    <VBox prefWidth="320" spacing="12" styleClass="panel-card">
+                        <Label text="Ticket nhân viên" styleClass="section-title-small" />
+                        <Label text="Giao dịch, nạp Xu, link sách và ticket Manager giao xuống."
+                               wrapText="true" styleClass="section-copy" />
+                        <HBox spacing="8">
+                            <TextField fx:id="txtSupportSearch" promptText="Tìm ticket, khách..."
+                                       HBox.hgrow="ALWAYS" styleClass="clean-text-field" />
+                            <Button text="Tìm" onAction="#handleSearchSupport" styleClass="primary-button" />
+                        </HBox>
+                        <ScrollPane fx:id="scrollSupportTickets" fitToWidth="true"
+                                    hbarPolicy="NEVER" vbarPolicy="NEVER"
+                                    styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                            <VBox fx:id="supportTicketList" spacing="10">
+                                <padding><Insets bottom="16" /></padding>
+                            </VBox>
+                        </ScrollPane>
+                    </VBox>
+                    <VBox spacing="12" HBox.hgrow="ALWAYS" styleClass="panel-card">
+                        <HBox alignment="CENTER_LEFT">
+                            <VBox spacing="3">
+                                <Label fx:id="lblSelectedTicket" text="Chưa chọn ticket" styleClass="section-title-small" />
+                                <Label fx:id="lblTicketMeta" text="Chọn ticket để xem hội thoại." styleClass="section-copy" />
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblTicketStatus" text="—" styleClass="status-chip" />
+                        </HBox>
+                        <Label fx:id="lblSelectedTicketDetail" wrapText="true" styleClass="detail-box" />
+                        <VBox fx:id="relatedTransactionPanel"
+                              visible="false" managed="false"
+                              spacing="8" styleClass="related-transaction-card">
+                            <HBox alignment="CENTER_LEFT">
+                                <VBox spacing="3" HBox.hgrow="ALWAYS">
+                                    <Label text="GIAO DỊCH KHÁCH ĐANG BÁO LỖI"
+                                           styleClass="related-transaction-kicker" />
+                                    <Label fx:id="lblRelatedTransactionTitle"
+                                           text="Giao dịch được bảo vệ"
+                                           wrapText="true" styleClass="related-transaction-title" />
+                                </VBox>
+                                <Label fx:id="lblRelatedTransactionStatus"
+                                       text="BẢO VỆ" styleClass="privacy-chip" />
+                            </HBox>
+                            <Label fx:id="lblRelatedTransactionMeta"
+                                   text="Không hiển thị dữ liệu ngoài phạm vi ticket"
+                                   wrapText="true" styleClass="related-transaction-meta" />
+                            <Label fx:id="lblRelatedTransactionAmount"
+                                   text="•••• Xu" styleClass="related-transaction-amount" />
+                            <Label fx:id="lblRelatedTransactionNotice"
+                                   text="Nhận xử lý ticket để mở đúng giao dịch khách đang yêu cầu hỗ trợ."
+                                   wrapText="true" styleClass="privacy-notice" />
+                        </VBox>
+                        <ScrollPane fx:id="scrollCustomerChat" fitToWidth="true"
+                                    hbarPolicy="NEVER" vbarPolicy="NEVER"
+                                    styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                            <VBox fx:id="customerChatList" spacing="9" />
+                        </ScrollPane>
+                    </VBox>
+                    <VBox prefWidth="330" spacing="10" styleClass="panel-card">
+                        <Label text="Phản hồi khách" styleClass="section-title-small" />
+                        <TextArea fx:id="txtSupportReply" promptText="Nhập nội dung phản hồi..."
+                                  wrapText="true" prefRowCount="9" VBox.vgrow="ALWAYS" />
+                        <Button text="AI gợi ý phản hồi" onAction="#handleAiSuggestReply"
+                                maxWidth="Infinity" styleClass="secondary-button" />
+                        <Button text="Nhận xử lý" onAction="#handleAcceptTicket"
+                                maxWidth="Infinity" styleClass="warning-button" />
+                        <Button text="Chuyển Manager duyệt" onAction="#handleEscalateTicketToManager"
+                                maxWidth="Infinity" styleClass="warning-button" />
+                        <Button text="Gửi phản hồi cho khách" onAction="#handleSendSupportReply"
+                                maxWidth="Infinity" styleClass="primary-button" />
+                        <Button text="Hoàn thành ticket" onAction="#handleCompleteTicket"
+                                maxWidth="Infinity" styleClass="success-button" />
+                    </VBox>
+                </HBox>
+
+                <VBox fx:id="tasksView" spacing="14" visible="false" managed="false" styleClass="panel-card">
+                    <HBox alignment="CENTER_LEFT">
+                        <VBox spacing="3">
+                            <Label text="Công việc của tôi" styleClass="section-title" />
+                            <Label text="Task Manager giao cho nhân viên trong ca hiện tại." styleClass="section-copy" />
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button text="Làm mới task" onAction="#showTasks" styleClass="primary-button" />
+                    </HBox>
+                    <ScrollPane fx:id="scrollTasks" fitToWidth="true"
+                                hbarPolicy="NEVER" vbarPolicy="NEVER"
+                                styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                        <VBox fx:id="taskList" spacing="11">
+                            <padding><Insets bottom="16" /></padding>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+
+                <VBox fx:id="stockView" spacing="14" visible="false" managed="false" styleClass="panel-card">
+                    <HBox alignment="CENTER_LEFT">
+                        <VBox spacing="4">
+                            <Label text="Kho được phân bổ cho Nhân viên" styleClass="section-title-small" />
+                            <Label text="Luồng chuẩn: Kho tổng Manager → Kho Nhân viên → Quầy STORE / WEB. Nhân viên không xem tồn kho tổng hoặc giá trị kho."
+                                   wrapText="true" styleClass="section-copy" />
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="CẢNH BÁO DƯỚI 10" styleClass="warning-chip" />
+                    </HBox>
+                    <HBox spacing="9">
+                        <TextField fx:id="txtStockSearch" promptText="Tìm sách, tác giả, trạng thái link..."
+                                   HBox.hgrow="ALWAYS" styleClass="clean-text-field" />
+                        <Button text="Tìm trong kho" onAction="#handleSearchStock" styleClass="primary-button" />
+                    </HBox>
+                    <ScrollPane fx:id="scrollStock" fitToWidth="true"
+                                hbarPolicy="NEVER" vbarPolicy="NEVER"
+                                styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                        <VBox fx:id="stockList" spacing="11">
+                            <padding><Insets bottom="16" /></padding>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+            </StackPane>
+        </VBox>
+    </HBox>
+
+    <!-- AI DẠNG FLOATING ĐỂ KHÔNG CHIẾM CHỖ DASHBOARD -->
+    <VBox fx:id="aiAssistantPanel"
+          visible="false" managed="false"
+          prefWidth="430" prefHeight="560" maxWidth="430" maxHeight="560"
+          spacing="12" styleClass="ai-panel"
+          StackPane.alignment="BOTTOM_RIGHT">
+        <StackPane.margin><Insets right="30" bottom="30" /></StackPane.margin>
+        <HBox alignment="CENTER_LEFT">
+            <VBox spacing="3">
+                <Label text="AI trợ lý nhân viên" styleClass="ai-title" />
+                <Label fx:id="lblAiStatus"
+                       text="Hỏi cách xử lý ticket, giao dịch Web hoặc kho sách."
+                       wrapText="true" styleClass="ai-copy" />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="✕" onAction="#handleHideAiPanel" styleClass="ai-icon-button" />
+        </HBox>
+        <HBox spacing="7">
+            <Button text="Chat mới" onAction="#handleNewAiChat" styleClass="ai-ghost-button" />
+            <Button text="Reset chat" onAction="#handleResetAiChat" styleClass="ai-ghost-button" />
+            <Button text="Tóm tắt ticket" onAction="#handleAiSummarizeTicket" styleClass="ai-ghost-button" />
+        </HBox>
+        <ScrollPane fx:id="scrollAiChat" fitToWidth="true"
+                    hbarPolicy="NEVER" vbarPolicy="NEVER"
+                    styleClass="ai-scroll" VBox.vgrow="ALWAYS">
+            <VBox fx:id="aiChatList" spacing="9">
+                <padding><Insets top="4" right="3" bottom="8" left="3" /></padding>
+            </VBox>
+        </ScrollPane>
+        <HBox spacing="8">
+            <TextField fx:id="txtAiInput"
+                       promptText="Hỏi AI cách xử lý tình huống..."
+                       HBox.hgrow="ALWAYS" styleClass="ai-input" />
+            <Button text="➤" onAction="#handleSendAiMessage" styleClass="ai-send-button" />
+        </HBox>
+    </VBox>
+
+    <Button fx:id="btnOpenAiPanel" text="✦  AI trợ lý" onAction="#handleShowAiPanel"
+            styleClass="ai-fab" StackPane.alignment="BOTTOM_RIGHT">
+        <StackPane.margin><Insets right="30" bottom="30" /></StackPane.margin>
+    </Button>
+</StackPane>

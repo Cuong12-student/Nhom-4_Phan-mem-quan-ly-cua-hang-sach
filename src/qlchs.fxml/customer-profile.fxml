@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="profileRoot" prefHeight="820.0" prefWidth="1160.0"
+           styleClass="profile-root" stylesheets="@customer-profile.css"
+           xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="qlchs.controller.CustomerProfileController">
+
+    <VBox maxHeight="790.0" maxWidth="1120.0" minHeight="680.0"
+          minWidth="940.0" prefHeight="790.0" prefWidth="1120.0"
+          styleClass="profile-window">
+        <HBox alignment="CENTER_LEFT" spacing="13.0"
+              styleClass="profile-header">
+            <StackPane minHeight="42.0" minWidth="42.0"
+                       prefHeight="42.0" prefWidth="42.0"
+                       styleClass="profile-brand">
+                <Label styleClass="profile-brand-text" text="CB" />
+            </StackPane>
+            <VBox spacing="1.0">
+                <Label styleClass="profile-header-kicker"
+                       text="CREATIVE BOOK MEMBER" />
+                <Label styleClass="profile-header-title"
+                       text="Hồ sơ &amp; đặc quyền" />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label styleClass="profile-secure-badge"
+                   text="● DỮ LIỆU THÀNH VIÊN" />
+            <Button mnemonicParsing="false" onAction="#handleClose"
+                    styleClass="profile-close-button" text="✕" />
+        </HBox>
+
+        <ScrollPane fx:id="profileScroll" fitToWidth="true" hbarPolicy="NEVER"
+                    styleClass="profile-scroll" vbarPolicy="AS_NEEDED"
+                    VBox.vgrow="ALWAYS">
+            <VBox spacing="18.0" styleClass="profile-content">
+                <HBox alignment="CENTER_LEFT" spacing="28.0"
+                      styleClass="profile-hero-card">
+                    <StackPane fx:id="beastContainer" minHeight="230.0"
+                               minWidth="230.0" prefHeight="230.0"
+                               prefWidth="230.0" />
+
+                    <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                        <Label styleClass="profile-section-kicker"
+                               text="HẠNG THÀNH VIÊN &amp; AVATAR" />
+                        <Label fx:id="lblName" styleClass="profile-member-name"
+                               text="Khách hàng" />
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label fx:id="lblUsername"
+                                   styleClass="profile-member-meta"
+                                   text="@khachhang" />
+                            <Label styleClass="profile-meta-dot" text="•" />
+                            <Label fx:id="lblMemberId"
+                                   styleClass="profile-member-meta"
+                                   text="ID #0" />
+                        </HBox>
+                        <Label fx:id="lblRankTitle"
+                               styleClass="profile-rank-title"
+                               text="Đồng • Kim Quy" />
+                        <Label fx:id="lblRankDescription" maxWidth="500.0"
+                               styleClass="profile-rank-description"
+                               text="Điểm danh, nhiệm vụ và vòng quay cơ bản."
+                               wrapText="true" />
+                        <Label fx:id="lblEquippedBeast" maxWidth="500.0"
+                               styleClass="profile-equipped-beast"
+                               text="Avatar đang dùng • Đồng • Kim Quy"
+                               wrapText="true" />
+                    </VBox>
+
+                    <VBox alignment="TOP_LEFT" minWidth="245.0"
+                          spacing="13.0" styleClass="profile-wallet-card">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label styleClass="profile-wallet-kicker"
+                                   text="VÍ CREATIVE XU" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label styleClass="profile-wallet-live"
+                                   text="● HOẠT ĐỘNG" />
+                        </HBox>
+                        <Label fx:id="lblWallet"
+                               styleClass="profile-wallet-value"
+                               text="0 Xu" />
+                        <Label styleClass="profile-wallet-copy"
+                               text="Dùng để thuê, mua sách và nhận các quyền lợi thành viên."
+                               wrapText="true" />
+                        <Button maxWidth="1.7976931348623157E308"
+                                mnemonicParsing="false"
+                                onAction="#handleTopUp"
+                                styleClass="profile-topup-button"
+                                text="+ Nạp Xu vào ví" />
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="14.0" styleClass="profile-progress-card">
+                    <HBox alignment="CENTER_LEFT">
+                        <VBox spacing="4.0">
+                            <Label fx:id="lblNextRank"
+                                   styleClass="profile-section-kicker"
+                                   text="MỤC TIÊU TIẾP THEO" />
+                            <Label styleClass="profile-card-title"
+                                   text="Tiến độ nâng hạng" />
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <VBox alignment="CENTER_RIGHT" spacing="1.0">
+                            <Label fx:id="lblOverallPercent"
+                                   styleClass="profile-overall-percent"
+                                   text="0%" />
+                            <Label fx:id="lblOverallDetail"
+                                   styleClass="profile-overall-detail"
+                                   text="Cần đủ đồng thời EXP và tổng Xu đã nạp" />
+                        </VBox>
+                    </HBox>
+                    <ProgressBar fx:id="pbOverall" maxWidth="1.7976931348623157E308"
+                                 progress="0.0"
+                                 styleClass="profile-overall-progress" />
+
+                    <HBox spacing="14.0">
+                        <VBox spacing="7.0" styleClass="profile-requirement-box"
+                              HBox.hgrow="ALWAYS">
+                            <HBox alignment="CENTER_LEFT">
+                                <Label styleClass="profile-requirement-title"
+                                       text="EXP THÀNH VIÊN" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label fx:id="lblExpProgressText"
+                                       styleClass="profile-requirement-value"
+                                       text="0 / 500 EXP" />
+                            </HBox>
+                            <ProgressBar fx:id="pbExp"
+                                         maxWidth="1.7976931348623157E308"
+                                         progress="0.0"
+                                         styleClass="profile-exp-progress" />
+                        </VBox>
+
+                        <VBox spacing="7.0" styleClass="profile-requirement-box"
+                              HBox.hgrow="ALWAYS">
+                            <HBox alignment="CENTER_LEFT">
+                                <Label styleClass="profile-requirement-title"
+                                       text="TỔNG XU ĐÃ NẠP" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label fx:id="lblTopupProgressText"
+                                       styleClass="profile-requirement-value"
+                                       text="0 / 10.000 Xu" />
+                            </HBox>
+                            <ProgressBar fx:id="pbTopup"
+                                         maxWidth="1.7976931348623157E308"
+                                         progress="0.0"
+                                         styleClass="profile-topup-progress" />
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="12.0" styleClass="profile-section-card">
+                    <HBox alignment="CENTER_LEFT">
+                        <VBox spacing="4.0">
+                            <Label styleClass="profile-section-kicker"
+                                   text="ĐANG ÁP DỤNG CHO TÀI KHOẢN" />
+                            <Label styleClass="profile-card-title"
+                                   text="Đặc quyền hiện tại" />
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false"
+                                onAction="#handleOpenRewards"
+                                styleClass="profile-ghost-button"
+                                text="Mở trung tâm Phúc lợi  →" />
+                    </HBox>
+                    <HBox fx:id="currentBenefits" spacing="12.0" />
+                </VBox>
+
+                <VBox spacing="12.0" styleClass="profile-section-card">
+                    <VBox spacing="4.0">
+                        <Label styleClass="profile-section-kicker"
+                               text="5 BẬC THÀNH VIÊN" />
+                        <Label styleClass="profile-card-title"
+                               text="Hành trình thần thú" />
+                        <Label styleClass="profile-section-copy"
+                               text="Bấm vào từng hạng để so sánh quyền lợi. Thần thú của mọi hạng đã đạt được mở vĩnh viễn và có thể tái sử dụng làm avatar."
+                               wrapText="true" />
+                    </VBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="22.0"
+                          styleClass="rank-preview-card">
+                        <StackPane fx:id="rankPreviewBeast"
+                                   minHeight="184.0" minWidth="184.0"
+                                   prefHeight="184.0" prefWidth="184.0" />
+
+                        <VBox spacing="9.0" HBox.hgrow="ALWAYS">
+                            <HBox alignment="CENTER_LEFT" spacing="9.0">
+                                <Label styleClass="rank-preview-kicker"
+                                       text="HẠNG ĐANG XEM" />
+                                <Label fx:id="lblPreviewState"
+                                       styleClass="rank-preview-state"
+                                       text="HẠNG HIỆN TẠI" />
+                            </HBox>
+                            <Label fx:id="lblPreviewRank"
+                                   styleClass="rank-preview-title"
+                                   text="Đồng • Kim Quy" />
+                            <Label fx:id="lblPreviewRequirement"
+                                   styleClass="rank-preview-requirement"
+                                   text="Hạng khởi đầu" />
+                            <Label fx:id="lblPreviewDescription"
+                                   maxWidth="740.0"
+                                   styleClass="rank-preview-description"
+                                   text="Điểm danh, nhiệm vụ và vòng quay cơ bản."
+                                   wrapText="true" />
+                            <HBox fx:id="rankPreviewBenefits"
+                                  alignment="CENTER_LEFT" spacing="7.0" />
+                            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                <Button fx:id="btnEquipPreviewRank"
+                                        mnemonicParsing="false"
+                                        onAction="#handleEquipSelectedBeast"
+                                        styleClass="rank-equip-button"
+                                        text="DÙNG LÀM AVATAR" />
+                                <Label fx:id="lblAppearanceFeedback"
+                                       maxWidth="420.0"
+                                       styleClass="rank-appearance-feedback"
+                                       text="Ngoại hình không thay đổi quyền lợi hạng."
+                                       wrapText="true" />
+                            </HBox>
+                        </VBox>
+                    </HBox>
+
+                    <VBox fx:id="rankJourneyContainer" spacing="10.0" />
+                </VBox>
+
+                <Region minHeight="8.0" />
+            </VBox>
+        </ScrollPane>
+    </VBox>
+</StackPane>

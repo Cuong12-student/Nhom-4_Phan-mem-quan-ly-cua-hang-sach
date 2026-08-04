@@ -1,0 +1,784 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane fx:id="adminRoot"
+           xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="qlchs.controller.AdminPortalController"
+           styleClass="admin-portal-root,dark-mode"
+           stylesheets="@admin-portal.css"
+           prefWidth="1540" prefHeight="900">
+
+    <HBox styleClass="admin-shell">
+        <VBox fx:id="sidebar"
+              prefWidth="248" minWidth="248" maxWidth="248"
+              spacing="15" styleClass="admin-sidebar">
+            <HBox alignment="CENTER_LEFT" spacing="11">
+                <StackPane minWidth="52" minHeight="52"
+                           styleClass="admin-brand-mark">
+                    <Label text="CB" styleClass="admin-brand-text"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="CREATIVE BOOK"
+                           styleClass="admin-brand-name"/>
+                    <Label text="SYSTEM CONTROL"
+                           styleClass="admin-brand-caption"/>
+                </VBox>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="11"
+                  styleClass="admin-profile-card">
+                <StackPane minWidth="58" minHeight="58"
+                           styleClass="admin-avatar">
+                    <Label text="A" styleClass="admin-avatar-text"/>
+                </StackPane>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label fx:id="lblAdminName" text="Admin"
+                           wrapText="true" styleClass="admin-name"/>
+                    <Label fx:id="lblAdminRole"
+                           text="SYSTEM ADMINISTRATOR"
+                           styleClass="admin-role"/>
+                </VBox>
+            </HBox>
+
+            <Label text="QUẢN TRỊ HỆ THỐNG"
+                   styleClass="sidebar-section-label"/>
+            <VBox spacing="7" VBox.vgrow="ALWAYS">
+                <Button fx:id="btnNavOverview"
+                        text="⌂   Tổng quan hệ thống"
+                        onAction="#showOverview"
+                        maxWidth="Infinity"
+                        alignment="CENTER_LEFT"
+                        styleClass="admin-nav-button"/>
+                <Button fx:id="btnNavAccounts"
+                        text="♙   Tài khoản nội bộ"
+                        onAction="#showAccounts"
+                        maxWidth="Infinity"
+                        alignment="CENTER_LEFT"
+                        styleClass="admin-nav-button"/>
+                <Button fx:id="btnNavCatalog"
+                        text="▦   Danh mục gốc"
+                        onAction="#showCatalog"
+                        maxWidth="Infinity"
+                        alignment="CENTER_LEFT"
+                        styleClass="admin-nav-button"/>
+                <Button fx:id="btnNavAudit"
+                        text="◉   Security Audit Log"
+                        onAction="#showAudit"
+                        maxWidth="Infinity"
+                        alignment="CENTER_LEFT"
+                        styleClass="admin-nav-button"/>
+                <Button fx:id="btnNavMaintenance"
+                        text="⚙   Backup &amp; bảo trì"
+                        onAction="#showMaintenance"
+                        maxWidth="Infinity"
+                        alignment="CENTER_LEFT"
+                        styleClass="admin-nav-button"/>
+            </VBox>
+
+            <VBox spacing="8">
+                <Button text="↻  Làm mới hệ thống"
+                        onAction="#handleRefreshAll"
+                        maxWidth="Infinity"
+                        styleClass="sidebar-action-button"/>
+                <Button text="↪  Đăng xuất"
+                        onAction="#handleLogout"
+                        maxWidth="Infinity"
+                        styleClass="admin-logout-button"/>
+            </VBox>
+        </VBox>
+
+        <VBox HBox.hgrow="ALWAYS" styleClass="admin-main">
+            <HBox alignment="CENTER_LEFT" spacing="13"
+                  styleClass="admin-topbar">
+                <Button fx:id="btnSidebarToggle"
+                        text="☰" onAction="#toggleSidebar"
+                        minWidth="45" minHeight="45"
+                        styleClass="admin-icon-button"/>
+                <VBox spacing="2">
+                    <Label fx:id="lblPageKicker"
+                           text="SYSTEM CONTROL CENTER"
+                           styleClass="admin-page-kicker"/>
+                    <Label fx:id="lblPageTitle"
+                           text="Tổng quan hệ thống"
+                           styleClass="admin-page-title"/>
+                    <Label fx:id="lblPageSubtitle"
+                           text="Theo dõi sức khỏe nền tảng mà không truy cập dữ liệu kinh doanh."
+                           styleClass="admin-page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblClock"
+                       text="00:00:00 • 00/00/0000"
+                       styleClass="admin-clock-pill"/>
+                <Label fx:id="lblDatabasePill"
+                       text="●  DATABASE ONLINE"
+                       styleClass="admin-database-pill"/>
+                <Button fx:id="btnThemeToggle"
+                        text="☀" onAction="#toggleTheme"
+                        minWidth="45" minHeight="45"
+                        styleClass="admin-icon-button"/>
+                <Label fx:id="lblStatus" text="●  Sẵn sàng"
+                       styleClass="admin-ready-pill"/>
+            </HBox>
+
+            <StackPane fx:id="mainViewStack"
+                       VBox.vgrow="ALWAYS"
+                       styleClass="admin-view-stack">
+
+                <!-- TỔNG QUAN HỆ THỐNG -->
+                <VBox fx:id="overviewView">
+                    <ScrollPane fx:id="scrollOverview"
+                                fitToWidth="true"
+                                hbarPolicy="NEVER"
+                                vbarPolicy="NEVER"
+                                VBox.vgrow="ALWAYS"
+                                styleClass="admin-page-scroll">
+                        <VBox spacing="18" styleClass="admin-page-content">
+                            <HBox spacing="12">
+                                <VBox spacing="7" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-kpi-card,kpi-green">
+                                    <Label text="TRẠNG THÁI DATABASE"
+                                           styleClass="admin-kpi-label"/>
+                                    <Label fx:id="lblOverviewDatabase"
+                                           text="ONLINE"
+                                           styleClass="admin-kpi-value"/>
+                                    <Label text="Kết nối thời gian thực"
+                                           styleClass="admin-kpi-footnote"/>
+                                </VBox>
+                                <VBox spacing="7" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-kpi-card,kpi-cyan">
+                                    <Label text="SỐ BẢNG DỮ LIỆU"
+                                           styleClass="admin-kpi-label"/>
+                                    <Label fx:id="lblOverviewTables"
+                                           text="0"
+                                           styleClass="admin-kpi-value"/>
+                                    <Label text="Chỉ hiển thị cấu trúc hệ thống"
+                                           styleClass="admin-kpi-footnote"/>
+                                </VBox>
+                                <VBox spacing="7" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-kpi-card,kpi-violet">
+                                    <Label text="DUNG LƯỢNG DATABASE"
+                                           styleClass="admin-kpi-label"/>
+                                    <Label fx:id="lblOverviewSize"
+                                           text="0.00 MB"
+                                           styleClass="admin-kpi-value"/>
+                                    <Label text="Không hiển thị dữ liệu kinh doanh"
+                                           styleClass="admin-kpi-footnote"/>
+                                </VBox>
+                            </HBox>
+
+                            <HBox spacing="12">
+                                <VBox spacing="7" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-kpi-card,kpi-blue">
+                                    <Label text="TÀI KHOẢN HOẠT ĐỘNG"
+                                           styleClass="admin-kpi-label"/>
+                                    <Label fx:id="lblOverviewActiveAccounts"
+                                           text="0"
+                                           styleClass="admin-kpi-value"/>
+                                    <Label text="Admin, Manager và Nhân viên"
+                                           styleClass="admin-kpi-footnote"/>
+                                </VBox>
+                                <VBox spacing="7" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-kpi-card,kpi-red">
+                                    <Label text="TÀI KHOẢN ĐÃ KHÓA"
+                                           styleClass="admin-kpi-label"/>
+                                    <Label fx:id="lblOverviewLockedAccounts"
+                                           text="0"
+                                           styleClass="admin-kpi-value"/>
+                                    <Label text="Khóa nghiệp vụ hoặc tạm thời"
+                                           styleClass="admin-kpi-footnote"/>
+                                </VBox>
+                                <VBox spacing="7" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-kpi-card,kpi-amber">
+                                    <Label text="LOGIN THẤT BẠI • 24H"
+                                           styleClass="admin-kpi-label"/>
+                                    <Label fx:id="lblOverviewFailedLogins"
+                                           text="0"
+                                           styleClass="admin-kpi-value"/>
+                                    <Label text="Theo dõi nguy cơ bảo mật"
+                                           styleClass="admin-kpi-footnote"/>
+                                </VBox>
+                            </HBox>
+
+                            <HBox spacing="12">
+                                <VBox spacing="9" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-panel">
+                                    <Label text="Khả năng phục hồi"
+                                           styleClass="admin-section-title"/>
+                                    <Label text="Thời điểm hoạt động kỹ thuật gần nhất"
+                                           styleClass="admin-section-copy"/>
+                                    <HBox spacing="12">
+                                        <VBox spacing="4" HBox.hgrow="ALWAYS"
+                                              styleClass="admin-mini-card">
+                                            <Label text="BACKUP GẦN NHẤT"
+                                                   styleClass="admin-mini-label"/>
+                                            <Label fx:id="lblOverviewLastBackup"
+                                                   text="Chưa có"
+                                                   wrapText="true"
+                                                   styleClass="admin-mini-value"/>
+                                        </VBox>
+                                        <VBox spacing="4" HBox.hgrow="ALWAYS"
+                                              styleClass="admin-mini-card">
+                                            <Label text="BẢO TRÌ GẦN NHẤT"
+                                                   styleClass="admin-mini-label"/>
+                                            <Label fx:id="lblOverviewLastMaintenance"
+                                                   text="Chưa có"
+                                                   wrapText="true"
+                                                   styleClass="admin-mini-value"/>
+                                        </VBox>
+                                    </HBox>
+                                </VBox>
+                                <VBox spacing="9" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-panel">
+                                    <Label text="Ranh giới quyền Admin"
+                                           styleClass="admin-section-title"/>
+                                    <Label text="Admin chỉ quản trị nền tảng, không xem doanh thu, đơn hàng, khách hàng hoặc kho."
+                                           wrapText="true"
+                                           styleClass="admin-section-copy"/>
+                                    <HBox spacing="7">
+                                        <Label text="IDENTITY"
+                                               styleClass="admin-chip"/>
+                                        <Label text="MASTER DATA"
+                                               styleClass="admin-chip"/>
+                                        <Label text="SECURITY"
+                                               styleClass="admin-chip"/>
+                                        <Label text="RECOVERY"
+                                               styleClass="admin-chip"/>
+                                    </HBox>
+                                </VBox>
+                            </HBox>
+
+                            <HBox spacing="12">
+                                <VBox spacing="10" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-panel">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <VBox spacing="3">
+                                            <Label text="Sự kiện bảo mật gần đây"
+                                                   styleClass="admin-section-title"/>
+                                            <Label text="Audit log chỉ đọc • 7 ngày"
+                                                   styleClass="admin-section-copy"/>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button text="Mở Audit Log  →"
+                                                onAction="#showAudit"
+                                                styleClass="admin-link-button"/>
+                                    </HBox>
+                                    <VBox fx:id="overviewSecurityList"
+                                          spacing="8"/>
+                                </VBox>
+                                <VBox spacing="10" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-panel">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <VBox spacing="3">
+                                            <Label text="Sức khỏe hệ thống"
+                                                   styleClass="admin-section-title"/>
+                                            <Label text="Kiểm tra kết nối và toàn vẹn"
+                                                   styleClass="admin-section-copy"/>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button text="Mở bảo trì  →"
+                                                onAction="#showMaintenance"
+                                                styleClass="admin-link-button"/>
+                                    </HBox>
+                                    <VBox fx:id="overviewHealthList"
+                                          spacing="8"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+
+                <!-- TÀI KHOẢN NỘI BỘ -->
+                <VBox fx:id="accountsView" visible="false" managed="false">
+                    <ScrollPane fx:id="scrollAccounts"
+                                fitToWidth="true"
+                                hbarPolicy="NEVER"
+                                vbarPolicy="NEVER"
+                                VBox.vgrow="ALWAYS"
+                                styleClass="admin-page-scroll">
+                        <VBox spacing="16" styleClass="admin-page-content">
+                            <HBox alignment="CENTER_LEFT" spacing="10"
+                                  styleClass="admin-toolbar">
+                                <TextField fx:id="txtAccountSearch"
+                                           promptText="Tìm tên, username hoặc số điện thoại..."
+                                           HBox.hgrow="ALWAYS"
+                                           styleClass="admin-field"/>
+                                <ComboBox fx:id="cbAccountRoleFilter"
+                                          prefWidth="145"
+                                          styleClass="admin-combo"/>
+                                <ComboBox fx:id="cbAccountStatusFilter"
+                                          prefWidth="155"
+                                          styleClass="admin-combo"/>
+                                <Button text="Tìm"
+                                        onAction="#handleSearchAccounts"
+                                        styleClass="admin-secondary-button"/>
+                                <Button text="+  Tài khoản mới"
+                                        onAction="#handleNewAccount"
+                                        styleClass="admin-primary-button"/>
+                            </HBox>
+
+                            <HBox spacing="14">
+                                <VBox spacing="10" prefWidth="510"
+                                      minWidth="390" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-panel">
+                                    <Label text="Danh sách tài khoản nội bộ"
+                                           styleClass="admin-section-title"/>
+                                    <Label text="Không bao gồm tài khoản Khách hàng"
+                                           styleClass="admin-section-copy"/>
+                                    <VBox fx:id="accountList" spacing="9"/>
+                                </VBox>
+
+                                <VBox spacing="12" prefWidth="510"
+                                      minWidth="430" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-panel,sticky-form">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <VBox spacing="3">
+                                            <Label text="Hồ sơ &amp; quyền truy cập"
+                                                   styleClass="admin-section-title"/>
+                                            <Label fx:id="lblAccountFormState"
+                                                   text="Tạo tài khoản mới"
+                                                   styleClass="admin-section-copy"/>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label fx:id="lblAccountProtection"
+                                               text="PBKDF2 SECURITY"
+                                               styleClass="admin-security-badge,manageable"/>
+                                    </HBox>
+
+                                    <GridPane hgap="10" vgap="10">
+                                        <columnConstraints>
+                                            <ColumnConstraints percentWidth="50"/>
+                                            <ColumnConstraints percentWidth="50"/>
+                                        </columnConstraints>
+                                        <VBox spacing="5" GridPane.columnIndex="0"
+                                              GridPane.rowIndex="0">
+                                            <Label text="Họ và tên"
+                                                   styleClass="admin-field-label"/>
+                                            <TextField fx:id="txtEmployeeName"
+                                                       promptText="Tên nhân sự"
+                                                       styleClass="admin-field"/>
+                                        </VBox>
+                                        <VBox spacing="5" GridPane.columnIndex="1"
+                                              GridPane.rowIndex="0">
+                                            <Label text="Tên đăng nhập"
+                                                   styleClass="admin-field-label"/>
+                                            <TextField fx:id="txtUsername"
+                                                       promptText="username"
+                                                       styleClass="admin-field"/>
+                                        </VBox>
+                                        <VBox spacing="5" GridPane.columnIndex="0"
+                                              GridPane.rowIndex="1">
+                                            <Label text="Vai trò"
+                                                   styleClass="admin-field-label"/>
+                                            <ComboBox fx:id="cbAccountRole"
+                                                      maxWidth="Infinity"
+                                                      styleClass="admin-combo"/>
+                                        </VBox>
+                                        <VBox spacing="5" GridPane.columnIndex="1"
+                                              GridPane.rowIndex="1">
+                                            <Label text="Số điện thoại"
+                                                   styleClass="admin-field-label"/>
+                                            <TextField fx:id="txtPhone"
+                                                       promptText="Số điện thoại"
+                                                       styleClass="admin-field"/>
+                                        </VBox>
+                                        <VBox spacing="5" GridPane.columnIndex="0"
+                                              GridPane.columnSpan="2"
+                                              GridPane.rowIndex="2">
+                                            <Label text="Địa chỉ"
+                                                   styleClass="admin-field-label"/>
+                                            <TextField fx:id="txtAddress"
+                                                       promptText="Địa chỉ liên hệ"
+                                                       styleClass="admin-field"/>
+                                        </VBox>
+                                        <VBox spacing="5" GridPane.columnIndex="0"
+                                              GridPane.rowIndex="3">
+                                            <Label text="Mật khẩu mới"
+                                                   styleClass="admin-field-label"/>
+                                            <PasswordField fx:id="txtNewPassword"
+                                                           promptText="Tối thiểu 8 ký tự"
+                                                           styleClass="admin-field"/>
+                                        </VBox>
+                                        <VBox spacing="5" GridPane.columnIndex="1"
+                                              GridPane.rowIndex="3">
+                                            <Label text="Nhập lại mật khẩu"
+                                                   styleClass="admin-field-label"/>
+                                            <PasswordField fx:id="txtConfirmPassword"
+                                                           promptText="Xác nhận mật khẩu"
+                                                           styleClass="admin-field"/>
+                                        </VBox>
+                                    </GridPane>
+
+                                    <Label text="Mật khẩu nội bộ được băm PBKDF2; Admin gốc không thể bị đổi vai trò, khóa hoặc xóa."
+                                           wrapText="true"
+                                           styleClass="admin-info-note"/>
+                                    <HBox spacing="8">
+                                        <Button fx:id="btnSaveAccount"
+                                                text="Tạo tài khoản"
+                                                onAction="#handleSaveAccount"
+                                                HBox.hgrow="ALWAYS"
+                                                maxWidth="Infinity"
+                                                styleClass="admin-primary-button"/>
+                                        <Button fx:id="btnResetPassword"
+                                                text="Đặt lại mật khẩu"
+                                                onAction="#handleResetPassword"
+                                                disable="true"
+                                                HBox.hgrow="ALWAYS"
+                                                maxWidth="Infinity"
+                                                styleClass="admin-secondary-button"/>
+                                    </HBox>
+                                    <HBox spacing="8">
+                                        <Button fx:id="btnToggleAccount"
+                                                text="Khóa tài khoản"
+                                                onAction="#handleToggleAccount"
+                                                disable="true"
+                                                HBox.hgrow="ALWAYS"
+                                                maxWidth="Infinity"
+                                                styleClass="admin-danger-button"/>
+                                        <Button fx:id="btnClearLoginLock"
+                                                text="Gỡ khóa đăng nhập tạm"
+                                                onAction="#handleClearLoginLock"
+                                                disable="true"
+                                                HBox.hgrow="ALWAYS"
+                                                maxWidth="Infinity"
+                                                styleClass="admin-warning-button"/>
+                                    </HBox>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+
+                <!-- DANH MỤC GỐC -->
+                <VBox fx:id="catalogView" visible="false" managed="false">
+                    <ScrollPane fx:id="scrollCatalog"
+                                fitToWidth="true"
+                                hbarPolicy="NEVER"
+                                vbarPolicy="NEVER"
+                                VBox.vgrow="ALWAYS"
+                                styleClass="admin-page-scroll">
+                        <VBox spacing="16" styleClass="admin-page-content">
+                            <HBox alignment="CENTER_LEFT" spacing="10"
+                                  styleClass="admin-toolbar">
+                                <TextField fx:id="txtCategorySearch"
+                                           promptText="Tìm danh mục gốc..."
+                                           HBox.hgrow="ALWAYS"
+                                           styleClass="admin-field"/>
+                                <ComboBox fx:id="cbCategoryStatusFilter"
+                                          prefWidth="170"
+                                          styleClass="admin-combo"/>
+                                <Button text="Lọc"
+                                        onAction="#handleSearchCategories"
+                                        styleClass="admin-secondary-button"/>
+                                <Button text="+  Danh mục mới"
+                                        onAction="#handleNewCategory"
+                                        styleClass="admin-primary-button"/>
+                            </HBox>
+
+                            <HBox spacing="14">
+                                <VBox spacing="10" prefWidth="560"
+                                      minWidth="420" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-panel">
+                                    <Label text="Cấu trúc danh mục dùng chung"
+                                           styleClass="admin-section-title"/>
+                                    <Label text="Admin quản lý thể loại gốc; Manager và Nhân viên không sửa cấu trúc này."
+                                           wrapText="true"
+                                           styleClass="admin-section-copy"/>
+                                    <VBox fx:id="categoryList" spacing="9"/>
+                                </VBox>
+
+                                <VBox spacing="12" prefWidth="470"
+                                      minWidth="410" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-panel">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <VBox spacing="3">
+                                            <Label text="Chi tiết danh mục"
+                                                   styleClass="admin-section-title"/>
+                                            <Label fx:id="lblCategoryFormState"
+                                                   text="Tạo danh mục gốc mới"
+                                                   styleClass="admin-section-copy"/>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="MASTER DATA"
+                                               styleClass="admin-security-badge,manageable"/>
+                                    </HBox>
+                                    <Label text="Tên danh mục"
+                                           styleClass="admin-field-label"/>
+                                    <TextField fx:id="txtCategoryName"
+                                               promptText="Ví dụ: Tâm lý học"
+                                               styleClass="admin-field"/>
+                                    <Label text="Mô tả"
+                                           styleClass="admin-field-label"/>
+                                    <TextArea fx:id="txtCategoryDescription"
+                                              promptText="Mô tả phạm vi của danh mục..."
+                                              prefRowCount="4"
+                                              wrapText="true"
+                                              styleClass="admin-area"/>
+                                    <GridPane hgap="10" vgap="10">
+                                        <columnConstraints>
+                                            <ColumnConstraints percentWidth="50"/>
+                                            <ColumnConstraints percentWidth="50"/>
+                                        </columnConstraints>
+                                        <VBox spacing="5" GridPane.columnIndex="0">
+                                            <Label text="Thứ tự hiển thị"
+                                                   styleClass="admin-field-label"/>
+                                            <TextField fx:id="txtCategorySort"
+                                                       promptText="0"
+                                                       styleClass="admin-field"/>
+                                        </VBox>
+                                        <VBox spacing="5" GridPane.columnIndex="1">
+                                            <Label text="Trạng thái"
+                                                   styleClass="admin-field-label"/>
+                                            <ComboBox fx:id="cbCategoryStatus"
+                                                      maxWidth="Infinity"
+                                                      styleClass="admin-combo"/>
+                                        </VBox>
+                                    </GridPane>
+                                    <Label text="Danh mục hệ thống “Tất cả” được bảo vệ. Danh mục đã dùng chỉ nên tạm ngưng, không xóa dữ liệu."
+                                           wrapText="true"
+                                           styleClass="admin-info-note"/>
+                                    <Button fx:id="btnSaveCategory"
+                                            text="Tạo danh mục"
+                                            onAction="#handleSaveCategory"
+                                            maxWidth="Infinity"
+                                            styleClass="admin-primary-button"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+
+                <!-- SECURITY AUDIT LOG -->
+                <VBox fx:id="auditView" visible="false" managed="false">
+                    <ScrollPane fx:id="scrollAudit"
+                                fitToWidth="true"
+                                hbarPolicy="NEVER"
+                                vbarPolicy="NEVER"
+                                VBox.vgrow="ALWAYS"
+                                styleClass="admin-page-scroll">
+                        <VBox spacing="16" styleClass="admin-page-content">
+                            <VBox spacing="10" styleClass="admin-toolbar">
+                                <HBox alignment="CENTER_LEFT" spacing="9">
+                                    <TextField fx:id="txtAuditSearch"
+                                               promptText="Tìm tài khoản, hành động hoặc mô tả..."
+                                               HBox.hgrow="ALWAYS"
+                                               styleClass="admin-field"/>
+                                    <ComboBox fx:id="cbAuditModule"
+                                              prefWidth="175"
+                                              styleClass="admin-combo"/>
+                                    <ComboBox fx:id="cbAuditSeverity"
+                                              prefWidth="145"
+                                              styleClass="admin-combo"/>
+                                    <Button text="Lọc sự kiện"
+                                            onAction="#handleFilterAudit"
+                                            styleClass="admin-secondary-button"/>
+                                    <Button text="Xuất CSV"
+                                            onAction="#handleExportAuditCsv"
+                                            styleClass="admin-primary-button"/>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT" spacing="9">
+                                    <Label text="Khoảng thời gian:"
+                                           styleClass="admin-field-label"/>
+                                    <DatePicker fx:id="dpAuditFrom"
+                                                prefWidth="155"
+                                                styleClass="admin-date"/>
+                                    <Label text="→" styleClass="admin-section-copy"/>
+                                    <DatePicker fx:id="dpAuditTo"
+                                                prefWidth="155"
+                                                styleClass="admin-date"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="lblAuditCount"
+                                           text="0 sự kiện"
+                                           styleClass="admin-security-badge,manageable"/>
+                                </HBox>
+                            </VBox>
+
+                            <HBox spacing="14">
+                                <VBox spacing="9" prefWidth="610"
+                                      minWidth="470" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-panel">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label text="Dòng sự kiện bất biến"
+                                               styleClass="admin-section-title"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="READ ONLY"
+                                               styleClass="admin-lock-badge"/>
+                                    </HBox>
+                                    <Label text="Không có nút sửa hoặc xóa Audit Log."
+                                           styleClass="admin-section-copy"/>
+                                    <VBox fx:id="auditList" spacing="9"/>
+                                </VBox>
+
+                                <VBox spacing="10" prefWidth="440"
+                                      minWidth="390" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-panel,audit-detail-panel">
+                                    <Label fx:id="lblAuditDetailTitle"
+                                           text="Chọn một sự kiện"
+                                           wrapText="true"
+                                           styleClass="admin-section-title"/>
+                                    <Label fx:id="lblAuditDetailMeta"
+                                           text="Thời gian • Module • Mức độ"
+                                           wrapText="true"
+                                           styleClass="admin-section-copy"/>
+                                    <Separator/>
+                                    <Label text="TÀI KHOẢN THỰC HIỆN"
+                                           styleClass="admin-mini-label"/>
+                                    <Label fx:id="lblAuditDetailActor"
+                                           text="—" wrapText="true"
+                                           styleClass="admin-detail-value"/>
+                                    <Label text="ĐỐI TƯỢNG"
+                                           styleClass="admin-mini-label"/>
+                                    <Label fx:id="lblAuditDetailTarget"
+                                           text="—" wrapText="true"
+                                           styleClass="admin-detail-value"/>
+                                    <Label text="THIẾT BỊ / NGUỒN"
+                                           styleClass="admin-mini-label"/>
+                                    <Label fx:id="lblAuditDetailDevice"
+                                           text="—" wrapText="true"
+                                           styleClass="admin-detail-value"/>
+                                    <Label text="MÔ TẢ"
+                                           styleClass="admin-mini-label"/>
+                                    <TextArea fx:id="txtAuditDetailDescription"
+                                              editable="false"
+                                              wrapText="true"
+                                              prefRowCount="4"
+                                              styleClass="admin-area,readonly-area"/>
+                                    <Label text="THAY ĐỔI"
+                                           styleClass="admin-mini-label"/>
+                                    <TextArea fx:id="txtAuditDetailChanges"
+                                              editable="false"
+                                              wrapText="true"
+                                              prefRowCount="5"
+                                              styleClass="admin-area,readonly-area"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+
+                <!-- BACKUP & BẢO TRÌ -->
+                <VBox fx:id="maintenanceView" visible="false" managed="false">
+                    <ScrollPane fx:id="scrollMaintenance"
+                                fitToWidth="true"
+                                hbarPolicy="NEVER"
+                                vbarPolicy="NEVER"
+                                VBox.vgrow="ALWAYS"
+                                styleClass="admin-page-scroll">
+                        <VBox spacing="16" styleClass="admin-page-content">
+                            <HBox spacing="13">
+                                <VBox spacing="11" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-panel">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <VBox spacing="3">
+                                            <Label text="Chính sách backup tự động"
+                                                   styleClass="admin-section-title"/>
+                                            <Label text="Lưu bản SQL nội bộ theo lịch"
+                                                   styleClass="admin-section-copy"/>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label fx:id="lblBackupPolicyState"
+                                               text="○  BACKUP TỰ ĐỘNG ĐANG TẮT"
+                                               styleClass="admin-security-badge,manageable"/>
+                                    </HBox>
+                                    <HBox alignment="CENTER_LEFT" spacing="10">
+                                        <CheckBox fx:id="chkBackupEnabled"
+                                                  text="Bật backup tự động"
+                                                  styleClass="admin-check"/>
+                                        <ComboBox fx:id="cbBackupFrequency"
+                                                  prefWidth="135"
+                                                  styleClass="admin-combo"/>
+                                        <TextField fx:id="txtBackupRetention"
+                                                   promptText="Số bản lưu"
+                                                   prefWidth="105"
+                                                   styleClass="admin-field"/>
+                                    </HBox>
+                                    <Label text="Thư mục lưu backup"
+                                           styleClass="admin-field-label"/>
+                                    <HBox spacing="8">
+                                        <TextField fx:id="txtBackupDirectory"
+                                                   promptText="Đường dẫn thư mục backup"
+                                                   HBox.hgrow="ALWAYS"
+                                                   styleClass="admin-field"/>
+                                        <Button text="Chọn..."
+                                                onAction="#handleChooseBackupDirectory"
+                                                styleClass="admin-secondary-button"/>
+                                    </HBox>
+                                    <Button text="Lưu chính sách backup"
+                                            onAction="#handleSaveBackupPolicy"
+                                            maxWidth="Infinity"
+                                            styleClass="admin-primary-button"/>
+                                </VBox>
+
+                                <VBox spacing="11" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-panel">
+                                    <Label text="Thao tác phục hồi"
+                                           styleClass="admin-section-title"/>
+                                    <Label text="Các thao tác nhạy cảm chạy nền để không làm treo giao diện."
+                                           wrapText="true"
+                                           styleClass="admin-section-copy"/>
+                                    <Button text="↓  Tạo backup thủ công"
+                                            onAction="#handleCreateManualBackup"
+                                            maxWidth="Infinity"
+                                            styleClass="admin-primary-button"/>
+                                    <Button text="↶  Phục hồi từ backup"
+                                            onAction="#handleRestoreBackup"
+                                            maxWidth="Infinity"
+                                            styleClass="admin-danger-button"/>
+                                    <Label text="Phục hồi bắt buộc nhập “PHỤC HỒI”, xác thực mật khẩu Admin và tự tạo bản an toàn trước khi chạy."
+                                           wrapText="true"
+                                           styleClass="admin-warning-note"/>
+                                </VBox>
+
+                                <VBox spacing="11" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-panel">
+                                    <Label text="Bảo trì an toàn"
+                                           styleClass="admin-section-title"/>
+                                    <Label text="ANALYZE TABLE và kiểm tra liên kết mồ côi; không xóa dữ liệu nghiệp vụ."
+                                           wrapText="true"
+                                           styleClass="admin-section-copy"/>
+                                    <Button text="⚙  Chạy bảo trì an toàn"
+                                            onAction="#handleRunMaintenance"
+                                            maxWidth="Infinity"
+                                            styleClass="admin-warning-button"/>
+                                    <Button text="↻  Kiểm tra lại sức khỏe"
+                                            onAction="#handleRefreshHealth"
+                                            maxWidth="Infinity"
+                                            styleClass="admin-secondary-button"/>
+                                </VBox>
+                            </HBox>
+
+                            <HBox spacing="13">
+                                <VBox spacing="10" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-panel">
+                                    <Label text="Sức khỏe hệ thống"
+                                           styleClass="admin-section-title"/>
+                                    <Label text="Kết quả kiểm tra trực tiếp"
+                                           styleClass="admin-section-copy"/>
+                                    <VBox fx:id="healthCheckList" spacing="8"/>
+                                </VBox>
+                                <VBox spacing="10" HBox.hgrow="ALWAYS"
+                                      styleClass="admin-panel">
+                                    <Label text="Lịch sử backup"
+                                           styleClass="admin-section-title"/>
+                                    <Label text="12 hoạt động gần nhất"
+                                           styleClass="admin-section-copy"/>
+                                    <VBox fx:id="backupHistoryList" spacing="8"/>
+                                </VBox>
+                            </HBox>
+
+                            <VBox spacing="10" styleClass="admin-panel">
+                                <Label text="Lịch sử bảo trì"
+                                       styleClass="admin-section-title"/>
+                                <Label text="Mọi lần chạy đều được ghi lại trong Security Audit Log"
+                                       styleClass="admin-section-copy"/>
+                                <VBox fx:id="maintenanceHistoryList" spacing="8"/>
+                            </VBox>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+            </StackPane>
+        </VBox>
+    </HBox>
+</StackPane>

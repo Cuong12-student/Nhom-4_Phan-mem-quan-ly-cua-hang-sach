@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="700.0" prefWidth="1000.0" spacing="20.0" style="-fx-background-color: transparent;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="qlchs.controller.StatisticsController">
+   
+   <VBox alignment="CENTER_LEFT" prefHeight="100.0" style="-fx-background-color: linear-gradient(to right, #11cdef, #1171ef); -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);">
+      <padding><Insets left="30.0" right="30.0" /></padding>
+      <children>
+         <Label text="THỐNG KÊ HOẠT ĐỘNG" textFill="white" style="-fx-font-weight: bold; -fx-font-size: 24px;" />
+         <Label text="Báo cáo chi tiết tình hình hoạt động kinh doanh của cửa hàng" textFill="#e9ecef" style="-fx-font-size: 13px;" />
+      </children>
+   </VBox>
+
+   <GridPane hgap="20" vgap="20">
+      <columnConstraints>
+         <ColumnConstraints percentWidth="33.33" />
+         <ColumnConstraints percentWidth="33.33" />
+         <ColumnConstraints percentWidth="33.33" />
+      </columnConstraints>
+      <children>
+          <HBox GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+              <VBox HBox.hgrow="ALWAYS" spacing="5">
+                  <Label text="TỔNG SỐ SÁCH" textFill="#8898aa" style="-fx-font-weight: bold; -fx-font-size: 12px;" />
+                  <Label fx:id="lblTotalBooks" text="0" textFill="#32325d" style="-fx-font-weight: bold; -fx-font-size: 20px;" />
+              </VBox>
+              <Label style="-fx-background-color: #f5365c; -fx-text-fill: white; -fx-background-radius: 50%; -fx-min-width: 50; -fx-min-height: 50; -fx-alignment: center; -fx-font-size: 20px;" text="📚" />
+          </HBox>
+    
+          <HBox GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+              <VBox HBox.hgrow="ALWAYS" spacing="5">
+                  <Label text="TỔNG KHÁCH HÀNG" textFill="#8898aa" style="-fx-font-weight: bold; -fx-font-size: 12px;" />
+                  <Label fx:id="lblTotalCustomers" text="0" textFill="#32325d" style="-fx-font-weight: bold; -fx-font-size: 20px;" />
+              </VBox>
+              <Label style="-fx-background-color: #2dce89; -fx-text-fill: white; -fx-background-radius: 50%; -fx-min-width: 50; -fx-min-height: 50; -fx-alignment: center; -fx-font-size: 20px;" text="👥" />
+          </HBox>
+    
+          <HBox GridPane.columnIndex="2" GridPane.rowIndex="0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+              <VBox HBox.hgrow="ALWAYS" spacing="5">
+                  <Label text="TỔNG HÓA ĐƠN" textFill="#8898aa" style="-fx-font-weight: bold; -fx-font-size: 12px;" />
+                  <Label fx:id="lblTotalOrders" text="0" textFill="#32325d" style="-fx-font-weight: bold; -fx-font-size: 20px;" />
+              </VBox>
+              <Label style="-fx-background-color: #fb6340; -fx-text-fill: white; -fx-background-radius: 50%; -fx-min-width: 50; -fx-min-height: 50; -fx-alignment: center; -fx-font-size: 20px;" text="📝" />
+          </HBox>
+    
+          <HBox GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+              <VBox HBox.hgrow="ALWAYS" spacing="5">
+                  <Label text="TỔNG DOANH THU" textFill="#8898aa" style="-fx-font-weight: bold; -fx-font-size: 12px;" />
+                  <Label fx:id="lblTotalRevenue" text="0đ" textFill="#32325d" style="-fx-font-weight: bold; -fx-font-size: 20px;" />
+              </VBox>
+              <Label style="-fx-background-color: #11cdef; -fx-text-fill: white; -fx-background-radius: 50%; -fx-min-width: 50; -fx-min-height: 50; -fx-alignment: center; -fx-font-size: 20px;" text="💰" />
+          </HBox>
+    
+          <HBox GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+              <VBox HBox.hgrow="ALWAYS" spacing="5">
+                  <Label text="NHÂN VIÊN" textFill="#8898aa" style="-fx-font-weight: bold; -fx-font-size: 12px;" />
+                  <Label fx:id="lblTotalEmployees" text="0" textFill="#32325d" style="-fx-font-weight: bold; -fx-font-size: 20px;" />
+              </VBox>
+              <Label style="-fx-background-color: #8965e0; -fx-text-fill: white; -fx-background-radius: 50%; -fx-min-width: 50; -fx-min-height: 50; -fx-alignment: center; -fx-font-size: 20px;" text="👤" />
+          </HBox>
+    
+          <HBox GridPane.columnIndex="2" GridPane.rowIndex="1" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+              <VBox HBox.hgrow="ALWAYS" spacing="5">
+                  <Label text="TRẠNG THÁI" textFill="#8898aa" style="-fx-font-weight: bold; -fx-font-size: 12px;" />
+                  <Label text="24/7" textFill="#32325d" style="-fx-font-weight: bold; -fx-font-size: 20px;" />
+              </VBox>
+              <Label style="-fx-background-color: #2dce89; -fx-text-fill: white; -fx-background-radius: 50%; -fx-min-width: 50; -fx-min-height: 50; -fx-alignment: center; -fx-font-size: 20px;" text="⏰" />
+          </HBox>
+      </children>
+   </GridPane>
+
+   <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+      <Label text="BIỂU ĐỒ TĂNG TRƯỞNG" textFill="#32325d" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+      <HBox alignment="CENTER" VBox.vgrow="ALWAYS">
+          <Label text="(Không gian chuẩn bị cho BarChart)" textFill="#8898aa" />
+      </HBox>
+   </VBox>
+</VBox>
